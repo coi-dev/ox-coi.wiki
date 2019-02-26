@@ -81,4 +81,4 @@ To communicate with IMAP / SMTP servers OX Talk uses the Delta Chat Core (https:
 
 The OX Talk App provides an user interface for Android and iOS. It uses the [Delta Chat Core Plugin](https://github.com/open-xchange/flutter-deltachat-core), which consists of two parts, one which provides the actual API to the Flutter app and one which provides the link to the platform specific implementation. The platform specific implementation (a JNI interface for Android and probably Objective-C bridging for iOS) is used to access the Delta Chat Core (DCC) which is written in C and is used on both platforms. The DCC is a library for IMAP/SMTP based chats.
 
-The OX Talk App and most of the Delta Chat Core Plugin is written in house. The Delta Chat Core is an open source project maintained on GitHub (https://github.com/deltachat/deltachat-core). Open Xchange is also working on the Delta Chat Core.
+The OX Talk App and most of the Delta Chat Core Plugin is written in house. The Delta Chat Core is an open source project maintained on GitHub (https://github.com/deltachat/deltachat-core). Open-Xchange is also contributing to Delta Chat Core.
