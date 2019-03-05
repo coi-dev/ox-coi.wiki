@@ -1,0 +1,69 @@
+We use the following sources as coding guidelines.
+
+* For Java code we use the Google Java guidelines https://google.github.io/styleguide/javaguide.html
+* For Dart code we use the official dart guidelines https://www.dartlang.org/guides/language/effective-dart/documentation
+
+Additionally we apply the following rules.
+
+# Dart
+
+## Naming
+
+### States
+
+* Stateless widgets should get the suffix **View** (e.g. ChatListView)
+* Stateful widgets should get no prefix or suffix (e.g. ChatList)
+* State objects should get the suffix **State** (e.g. ChatListState)
+
+### Create and destroy logic / state methods
+
+* As Flutter uses the words build and create pretty extensively for UI handling, we should avoid those when creating methods which manage logic or states
+  * Create / setup methods should start with **setup**
+  * Tear down / destroy methods should start with **tearDown**
+
+### Create and destroy UI methods
+
+* As Flutter uses the words build and dispose for UI tasks, we should also do so when providing widgets
+  * Create / setup methods should start with **build**
+  * Tear down / destroy methods should start with **dispose**
+
+## Internationalization
+
+* Don't use strings directly within source files (e.g. _ButtonText("Login")_) 
+* The l10n package should get used 
+  * Define the strings in localizations.dart
+  * Use the strings via _AppLocalizations.of(context).IDENTIFIER_OF_THE_STRING_;
+
+## Dimensions
+
+* Don't use dimension values directly within source files (e.g. _Padding(8.0)_)
+* The dimensions.dart located in the utils package should get used
+  * Every entry in this file should be a constant
+  * Duplicated values are fine if the context of the constant differs
+  * Entries are used by importing dimensions.dart and using the constants directly (e.g. _listItemPadding_)
+
+## Colors
+
+* Don't use color values directly within source files (e.g. _Colors.red_)
+* The color.dart located in the utils package should get used
+  * Every entry in this file should be a constant
+  * Duplicated values are fine if the context of the constant differs
+  * Entries are used by importing colors.dart and using the constants directly (e.g. _listAvatarForegroundColor_)
+
+## TextStyles
+
+* Don't use text styles directly within source files (e.g. _TextStyle(color: Colors.red)_)
+* The styles.dart located in the utils package should get used
+  * Every entry in this file should be a constant
+  * Duplicated values are fine if the context of the constant differs
+  * Entries are used by importing styles.dart and using the constants directly (e.g. _defaultDisabledText_)
+
+## Utils
+
+Beside the mentioned classes other utils exists. If generic functionality is needed please check first if a utility class already provides the required functions. If this is not the case a new utility class should be created or an existing one should get extended to avoid duplicated code.
+
+## File structure
+
+ * Stateless, stateful and state classes of one context should be located in one file
+   * Classes should be library private (prefixed with an underscore) if possible
+ * All files referring to a context (e.g. contacts) should be located in one package
