@@ -11,8 +11,7 @@ Additionally we apply the following rules.
 
 ### States
 
-* Stateless widgets should get the suffix **View** (e.g. ChatListView)
-* Stateful widgets should get no prefix or suffix (e.g. ChatList)
+* Stateless and stateful widgets should get no prefix or suffix (e.g. ChatList)
 * State objects should get the suffix **State** (e.g. ChatListState)
 
 ### Create and destroy logic / state methods
@@ -26,6 +25,11 @@ Additionally we apply the following rules.
 * As Flutter uses the words build and dispose for UI tasks, we should also do so when providing widgets
   * Create / setup methods should start with **build**
   * Tear down / destroy methods should start with **dispose**
+
+### General advice ###
+
+* If components belong together the name should state that by prefixing the context
+* A name should be structured starting with the context, continuing with actual name and if necessary suffixed with a programming language specific word (e.g. ContactManagerMixin, context = Contact, name = Manager, programming language specific word = Mixin) 
 
 ## Internationalization
 
@@ -67,4 +71,5 @@ Beside the mentioned classes other utils exists. If generic functionality is nee
 
  * Stateless, stateful and state classes of one context should be located in one file
    * Classes should be library private (prefixed with an underscore) if possible
+ * Events and states for BloC classes should be located in one file
  * All files referring to a context (e.g. contacts) should be located in one package
