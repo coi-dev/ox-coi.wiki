@@ -9,8 +9,10 @@ Additionally we apply the following rules.
 
 ## Naming
 
-### States
+### Widgets / States
 
+* Everything is a widget, so no methods which return Widgets should be created. Create wrapper widgets instead.
+* Every parameter given to a widget or within a event / state context must be named  
 * Stateless and stateful widgets should get no prefix or suffix (e.g. ChatList)
 * State objects should get the suffix **State** (e.g. ChatListState)
 
@@ -49,19 +51,19 @@ Additionally we apply the following rules.
 ## Colors
 
 * Don't use color values directly within source files (e.g. _Colors.red_)
-* The color.dart located in the utils package should get used
+* The color.dart located in the ui package should get used
   * Every entry in this file should be a constant
   * Duplicated values are fine if the context of the constant differs
-  * Entries are used by importing colors.dart and using the constants directly (e.g. _listAvatarForegroundColor_)
+  * Entries are used by importing colors.dart and using the constants directly (e.g. _onBackground_)
 
 ## TextStyles
 
 * Don't use text styles directly within source files if multiple values are applied (e.g. _TextStyle(color: Colors.red, ..., ...)_), for single values (e.g. only _color:_) direct usage is allowed
 * If possible every text style should extend existing Flutter styles. Use _Theme.of(context).textTheme_
-* The styles.dart located in the utils package should get used for all other text styles
+* The styles.dart located in the ui package should get used to extend existing Flutter styles.
   * Every entry in this file should be a constant
   * Duplicated values are fine if the context of the constant differs
-  * Entries are used by importing styles.dart and using the constants directly (e.g. _defaultDisabledText_)
+  * Entries are used by importing styles.dart and using the constants directly (e.g. _primaryW500_)
 
 ## Utils
 
