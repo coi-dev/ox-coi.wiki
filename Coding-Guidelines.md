@@ -46,7 +46,7 @@ Additionally we apply the following rules.
 ## Dimensions
 
 * Don't use dimension values directly within source files (e.g. _Padding(8.0)_)
-* The dimensions.dart located in the utils package should get used
+* The dimensions.dart located in the ui package should get used
   * Every entry in this file should be a constant
   * Duplicated values are fine if the context of the constant differs
   * Entries are used by importing dimensions.dart and using the constants directly (e.g. _listItemPadding_)
