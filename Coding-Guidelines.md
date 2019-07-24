@@ -63,7 +63,7 @@ Additionally we apply the following rules.
 
 * Don't use text styles directly within source files if multiple values are applied (e.g. _TextStyle(color: Colors.red, ..., ...)_), for single values (e.g. only _color:_) direct usage is allowed
 * If possible every text style should extend existing Flutter styles. Use _Theme.of(context).textTheme_
-* The styles.dart located in the ui package should get used to extend existing Flutter styles.
+* The styles.dart located in the ui package should get used to extend existing Flutter styles
   * Every entry in this file should be a constant
   * Duplicated values are fine if the context of the constant differs
   * Entries are used by importing styles.dart and using the constants directly (e.g. _primaryW500_)
