@@ -11,7 +11,7 @@ Additionally we apply the following rules.
 
 ### Widgets / States
 
-* Everything is a widget, so no methods which return widgets should be created. Create wrapper widgets instead.
+* Everything is a widget, so no methods which return widgets should be created. Create wrapper widgets instead
 * Every parameter given to a widget or within a event / state context must be named  
 * Stateless and stateful widgets should get no prefix or suffix (e.g. ChatList)
 * State objects should get the suffix **State** (e.g. ChatListState)
