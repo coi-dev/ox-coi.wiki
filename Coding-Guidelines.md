@@ -78,3 +78,19 @@ Beside the mentioned classes other utils exists. If generic functionality is nee
    * Classes should be library private (prefixed with an underscore) if possible
  * Events and states for BloC classes should be located in one file
  * All files referring to a context (e.g. contacts) should be located in one package
+
+## Testing
+
+### Keys
+
+To be able to test the app via integration or widget tests we needs keys for all important widgets, so the tests are able to identify the widgets. 
+
+* Every widget which allows user interaction (buttons, text fields and so on) should have a key
+* Keys are defined as constants in _utils/keyMapping.dart_
+  * Use in production code _Key(keyProviderSignInEmailTextField)_
+  * Use in test code _find.byValueKey(keyProviderSignInEmailTextField)_
+* Naming (e.g. keyProviderSignInEmailTextField)
+  * Starts with "key" as prefix
+  * Followed by the global context, so the file or class, e.g. "ProviderSignIn"
+  * Followed by the context within the file or class, e.g. "Email"
+  * Followed by the type of the widget, e.g. TextField (shortening is allowed, as long as the context is still understandable, e.g. TextField is allowed if a ValidatableTextFormField is used)
