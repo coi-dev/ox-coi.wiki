@@ -36,6 +36,10 @@ Additionally we apply the following rules.
 * If components belong together the name should state that by prefixing the context
 * A name should be structured starting with the context, continuing with actual name and if necessary suffixed with a programming language specific word (e.g. ContactManagerMixin, context = Contact, name = Manager, programming language specific word = Mixin) 
 
+## Widgets ##
+
+* Every widget should call super with at least the key parameter 
+
 ## Internationalization
 
 * Don't use strings directly within source files (e.g. _ButtonText("Login")_) 
