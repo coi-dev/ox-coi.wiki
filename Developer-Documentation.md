@@ -8,7 +8,7 @@ The OX Coi App is a cross platform app for Android and iOS.
 # Structure
 ## Architecture
 
-OX Coi uses the BloC pattern as base for the app architecture. As data provider repositories are used. Within the repositories calls to the below mentioned plugin are made to fetch the data.
+OX Coi uses the [BloC pattern](http://flutterdevs.com/blog/bloc-pattern-in-flutter-part-1/) as base for the app architecture. As data provider repositories are used. Within the repositories calls to the below mentioned plugin are made to fetch the data.
 
 ![Architecture](https://github.com/open-xchange/ox-coi/blob/develop/documentation/architecture.png)
 
