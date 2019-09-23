@@ -1,4 +1,4 @@
-The OX COI Messengeris a cross platform app for Android and iOS.
+The OX COI Messenger is a cross platform app for Android and iOS.
 
 # Information
 
