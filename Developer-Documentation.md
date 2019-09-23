@@ -1,4 +1,4 @@
-The OX Coi App is a cross platform app for Android and iOS.
+The OX COI Messengeris a cross platform app for Android and iOS.
 
 # Information
 
@@ -8,7 +8,7 @@ The OX Coi App is a cross platform app for Android and iOS.
 # Structure
 ## Architecture
 
-OX Coi uses the [BloC pattern](http://flutterdevs.com/blog/bloc-pattern-in-flutter-part-1/) as base for the app architecture. As data provider repositories are used. Within the repositories calls to the below mentioned plugin are made to fetch the data.
+OX COI Messenger uses the [BloC pattern](http://flutterdevs.com/blog/bloc-pattern-in-flutter-part-1/) as base for the app architecture. As data provider repositories are used. Within the repositories calls to the below mentioned plugin are made to fetch the data.
 
 ![Architecture](https://github.com/open-xchange/ox-coi/blob/develop/documentation/architecture.png)
 
@@ -75,10 +75,10 @@ Data Managers are used for single objects or objects which only exist a few time
 
 ## Communication between app and plugin
 
-To communicate with IMAP / SMTP servers OX Coi uses the Delta Chat Core (https://github.com/deltachat/deltachat-core). The DCC provides the data internally used.
+To communicate with IMAP / SMTP servers, OX COI Messenger uses the Delta Chat Core (https://github.com/deltachat/deltachat-core). The DCC provides the data internally used.
 
 ![Communication between app and plugin](https://github.com/open-xchange/ox-coi/blob/develop/documentation/communication-app-plugin.png)
 
-The OX Coi App provides an user interface for Android and iOS. It uses the [Delta Chat Core Plugin](https://github.com/open-xchange/flutter-deltachat-core), which consists of two parts, one which provides the actual API to the Flutter app and one which provides the link to the platform specific implementation. The platform specific implementation (a JNI interface for Android and probably Objective-C bridging for iOS) is used to access the Delta Chat Core (DCC) which is written in C and is used on both platforms. The DCC is a library for IMAP/SMTP based chats.
+OX COI Messenger provides an user interface for Android and iOS. It uses the [Delta Chat Core Plugin](https://github.com/open-xchange/flutter-deltachat-core), which consists of two parts, one which provides the actual API to the Flutter app and one which provides the link to the platform specific implementation. The platform specific implementation (a JNI interface for Android and Swift bridging for iOS) is used to access the Delta Chat Core (DCC) which is written in Rus and is used on both platforms. The DCC is a library for IMAP/SMTP based chats.
 
-The OX Coi App and most of the Delta Chat Core Plugin is written in house. The Delta Chat Core is an open source project maintained on GitHub (https://github.com/deltachat/deltachat-core). Open-Xchange is also contributing to Delta Chat Core.
+The OX COI Messenger and most of the Delta Chat Core Plugin is written in house. The Delta Chat Core is an open source project maintained on GitHub (https://github.com/deltachat/deltachat-core). Open-Xchange is also contributing to Delta Chat Core.
