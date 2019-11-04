@@ -1,11 +1,12 @@
 We use the following sources as coding guidelines.
 
+* For Swift we use TODO
 * For Java code we use the Google Java guidelines https://google.github.io/styleguide/javaguide.html
 * For Dart code we use the official dart guidelines https://www.dartlang.org/guides/language/effective-dart/documentation
 
 Additionally we apply the following rules.
 
-# Dart
+# Flutter / Dart
 
 ## Internal structure
 
