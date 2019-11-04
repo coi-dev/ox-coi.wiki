@@ -6,7 +6,7 @@ We use the following sources as coding guidelines.
 
 Additionally we apply the following rules.
 
-# Flutter / Dart structure
+# Flutter / Dart
 
 [Dart](https://dart.dev/) is the main programming language of this project, while [Flutter](https://flutter.dev/) is the UI framework to create all interfaces. The following general rules apply:
 
