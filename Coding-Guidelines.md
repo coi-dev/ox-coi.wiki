@@ -44,7 +44,7 @@ Widgets are the core component of the app, as Flutter defines every component as
 * Every widget must call super with at least the key parameter
 * Widgets should be as reusable as possible
 * Widgets should handle platform differences via the AdaptiveWidget approach (see the [adaptiveWidgets package](https://github.com/open-xchange/ox-coi/tree/develop/lib/src/adaptiveWidgets))
-* Widgets shouldn't hold data, use the BloC approach instead (see https://bloclibrary.dev/#/gettingstarted)
+* Widgets shouldn't hold data, use the BloC approach[BloC approach](https://github.com/open-xchange/ox-coi/wiki/Developer-Documentation#architecture) instead (see https://bloclibrary.dev/#/gettingstarted)
 
 ### Keys
 
