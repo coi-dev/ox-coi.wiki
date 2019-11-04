@@ -19,7 +19,7 @@ Widgets are UI components. Widgets have the following properties:
 * Never access data directly. Always use a BloC to get / set data
 * Only contain UI code and the usage of setState should get minimized
   * setState is allowed if a widget maintains states which are only relevant for the UI. E.g. setState is allowed if a Widget contains a button which only folds or unfolds UI. As soon as any data is modified a BloC must be used
-* Does not contain any async calls
+* Does not contain any async calls, except for native plugin calls
 
 ### BloC
 
@@ -34,10 +34,10 @@ Blocs have the following properties:
 * Accesses all data through repositories or data objects. Saving data directly in the BloC should be avoided, but it's allowed if required
 * Can listen to repository events
   * If a listener is registered it has to be unregistered in the dispose method
+* Should only listen directly to plugin / core events if no repository could be used
 * Can perform async calls
 * Allowed to perform plugin / core calls
-* Should never listen directly to plugin / core events
-* Can dispatch events to adjust the state of the BloC if self
+* Can dispatch events to adjust the state of the BloC if self or of other BloCs
 * Should not expose any methods, as only events should input data and states should be used as output
   * Exceptions are okay if required
 
@@ -45,17 +45,17 @@ Within the app the libraries https://pub.dartlang.org/packages/bloc and https://
 
 ### Repository
 
-Repositories have the main responsibility to manage data from the core and to manage interested parties (user). Repositories are provided by the RepositoryManager. Repositories have the following properties:
+Repositories have the main responsibility to manage data from the core which should get propagated to interested parties. Repositories are provided by the RepositoryManager. Repositories have the following properties:
 
-* Exactly one item type (e.g. contact or message)
+* Exactly one item type per repository (e.g. contact or message)
   * A repository should only be used if multiple objects of the given type can and should exists. Every object in a repository needs a unique id. If a type doesn't match the requirements to be stored in a repository, it should be constructed as DataManager (see below)
 * One or more repositories of one type can exists
 * Contains a list of entries of the given type
 * Can perform async calls
 * Allowed to perform plugin / core calls
-* Manages listeners which listen to core events
-  * Users of the repository can add / remove listeners for different event types. If a listener for the event type exists it is reused. Doing this we minimize the connections between app and plugin / core
-  * If the last interested party / user of an event type unsubscribes the listener connection is automatically closed
+* Delegates listener registration / deregistration to the core and events back to interested parties
+  * Users of the repository can add / remove listeners for different event types. If a listener for the event type exists it is reused (managed by the core). Doing this we minimize the connections between app and plugin / core
+  * If the last interested party / user of an event type unsubscribes the listener connection is automatically closed (managed by the core)
 * Provides a stream of core events to interested parties
   * Every user of the repository can register for events
   * Every core event the repository has subscribed to is delivered on this stream. The user has to determine if the event is relevant
@@ -72,6 +72,7 @@ Data Managers are used for single objects or objects which only exist a few time
 * Can perform async calls
 * Allowed to perform plugin / core calls
 * Should provide a sync (not async) way to load data if possible
+* Can listen directly to plugin / core events
 
 ## Communication between app and plugin
 
@@ -79,6 +80,6 @@ To communicate with IMAP / SMTP servers, OX COI Messenger uses the Delta Chat Co
 
 ![Communication between app and plugin](https://github.com/open-xchange/ox-coi/blob/develop/documentation/communication-app-plugin.png)
 
-OX COI Messenger provides an user interface for Android and iOS. It uses the [Delta Chat Core Plugin](https://github.com/open-xchange/flutter-deltachat-core), which consists of two parts, one which provides the actual API to the Flutter app and one which provides the link to the platform specific implementation. The platform specific implementation (a JNI interface for Android and Swift bridging for iOS) is used to access the Delta Chat Core (DCC) which is written in Rus and is used on both platforms. The DCC is a library for IMAP/SMTP based chats.
+OX Coi Messenger provides an user interface for Android and iOS. It uses the [Delta Chat Core Plugin](https://github.com/open-xchange/flutter-deltachat-core), which consists of two parts, one which provides the actual API to the Flutter app and one which provides the link to the platform specific implementation. The platform specific implementation (a JNI interface for Android and Swift bridging for iOS) is used to access the Delta Chat Core (DCC) which is written in Rust and is used on both platforms. DCC is a library for IMAP/SMTP based chats.
 
-The OX COI Messenger and most of the Delta Chat Core Plugin is written in house. The Delta Chat Core is an open source project maintained on GitHub (https://github.com/deltachat/deltachat-core). Open-Xchange is also contributing to Delta Chat Core.
+The OX COI Messenger and most of the Delta Chat Core Plugin is written in house as open source software. The Delta Chat Core is an open source project maintained by the DCC-Team on GitHub (https://github.com/deltachat/deltachat-core). Open-Xchange is also contributing to Delta Chat Core.
