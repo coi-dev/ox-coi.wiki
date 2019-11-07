@@ -42,12 +42,12 @@ android-studio/bin/studio.sh
 
 #### Android SDK
 
-On first run, the _Android Studio Setup Wizard_ will start automatically and offer to download an SDK and other components. The rest of the documentation will assume a standard install, but the only important option is the path of the SDK Folder, which is displayed on the _Verify Setttins_ page. It defaults to `$HOME/Android/Sdk` and will be referred to as **`$SDK`** from now on.
+On first run, the _Android Studio Setup Wizard_ will start automatically and offer to download an SDK and other components. The rest of the documentation will assume a standard install, but the only important option is the path of the SDK Folder, which is displayed on the _Verify Settings_ page. It defaults to `$HOME/Android/Sdk` and is used to run various command line tools, as seen below.
 
 The last page of the _Setup Wizard_ contains a link to installation instructions for the hypervisor for your platform. Since KVM was installed as the very first step above, it should already work. To verify this, use the following command:
 
 ```shell
-$SDK/emulator/emulator -accel-check
+$HOME/Android/Sdk/emulator/emulator -accel-check
 ```
 
 The expected output is:
@@ -69,14 +69,12 @@ Launch the SDK Manger by selecting _Configure_/_Tools_ &rarr; _SDK Manager_. In 
 Installing NDK (Side by side) 20.1.5948944 in /home/…/Android/Sdk/ndk/20.1.5948944
 ```
 
-This installation directory, and its subdirectory `toolchains/llvm/prebuilt/linux-x86_64/bin` need to be added to your `PATH`, e.g. by adding something like the following line to `$HOME/.bashrc`:
+This installation directory, and its subdirectory `toolchains/llvm/prebuilt/linux-x86_64/bin` need to be added to your `PATH`, e.g. by adding something like the following to `$HOME/.bashrc`:
 
 ```shell
 export PATH="$PATH:$HOME/Android/Sdk/ndk/20.1.5948944"
 export PATH="$PATH:$HOME/Android/Sdk/ndk/20.1.5948944/toolchains/llvm/prebuilt/linux-x86_64/bin"
 ```
-
-The actual value of `linux-x86_64` might vary, depending on your operating system and CPU.
 
 #### Android Virtual Device (AVD)
 
@@ -100,3 +98,116 @@ flutter doctor
 ```
 
 It should not find any issues.
+
+# Source Code
+
+The source code of the app is distributed over several Git repositories. Currently, they expect to be checked out into the same parent directory. This parent directory will be referred to as **`$GIT`** from now on.
+
+```shell
+cd $GIT
+git clone https://github.com/open-xchange/ox-coi.git
+git clone https://github.com/open-xchange/flutter-deltachat-core.git
+```
+
+## Flutter Only
+
+If you are not going to work on DeltaChat Core or any other Rust code, then you can let Git submodules and Rust's package manager Cargo take care of downloading the necessary Rust code:
+
+```shell
+cd $GIT/flutter-deltachat-core/android/jni
+git submodule update --init deltachat-core-rust
+```
+
+## Rust and Flutter
+
+If, on the other hand, you want to test Rust code which you modified locally, then you also need check out the corresponding Rust sources, preferably into the same directory:
+
+```shell
+git clone -b coi-metadata https://github.com/open-xchange/deltachat-core-rust.git
+git clone -b interruptible-idle https://github.com/open-xchange/rust-imap.git
+git clone -b metadata https://github.com/open-xchange/tokio-imap.git
+```
+
+The branches might change in the future, and you will of course use other branches while working on your code. If you are not going to modify a dependency, then you don't need to check it out.
+
+To use the checked out sources in the app, replace the Git submodule with a symlink to the separate workspace:
+
+```shell
+cd $GIT/flutter-deltachat-core/android/jni
+rmdir deltachat-core-rust
+ln -s ../../../deltachat-core-rust
+```
+
+Take care to never commit this change to Git!
+
+## Rust Toolchain
+
+Common for both of the above variants, the correct Rust libraries for cross-compilation need to be installed. Since `deltachat-core-rust` sepcifies an exact version of the nightly toolchain in its `rust_toolchain` file, the installation of the toolchain needs to happen from that directory:
+
+```shell
+cd deltachat-core-rust
+rustup target add aarch64-linux-android armv7-linux-androideabi \
+    i686-linux-android x86_64-linux-android
+```
+
+Finally, Rust needs to know where to find some Android-specific tools. These are configured in `$GIT/.cargo/config`:
+
+```toml
+paths = ["tokio-imap", "tokio-imap/imap-proto", "rust-imap"]
+
+[target.armv7-linux-androideabi]
+ar     = "arm-linux-androideabi-ar"
+linker = "armv7a-linux-androideabi16-clang"
+
+[target.aarch64-linux-android]
+ar     = "aarch64-linux-android-ar"
+linker = "aarch64-linux-android21-clang"
+
+[target.i686-linux-android]
+ar     = "i686-linux-android-ar"
+linker = "i686-linux-android16-clang"
+
+[target.x86_64-linux-android]
+ar     = "x86_64-linux-android-ar"
+linker = "x86_64-linux-android21-clang"
+```
+
+The first line contains relative paths and is only necessary if locally modified dependencies of `deltachat-core-rust` are used. The path to the local `deltachat-core-rust` itself was specified by the symlink in [Rust and Flutter](#rust-and-flutter). Currently, this method of overwriting dependencies prints a warning, and might stop working in the future. [Cargo issue #6713](https://github.com/rust-lang/cargo/issues/6713) hopefully provides a better solution until then.
+
+The rest of the file relies on the `PATH` entries added in [Native Development Kit (NDK)](#native-development-kit-ndk) and can be put in any other directory where Cargo will find it, e.g. in particular `$HOME/.cargo/config`.
+
+# Building
+
+Once all the installation steps above are complete, the actual compilation and building of the app should be very easy, and require only CPU time.
+
+First, build the Rust part:
+
+```shell
+cd $GIT/flutter-deltachat-core/android
+./ndk-make.sh
+```
+
+This will take some time the first time, since everything is built for all 4 supported target platforms (32bit and 64bit for each ARM and Intel).
+
+In the mean time, open the `$GIT/ox-coi` project in Android Studio. If it's the first time, several notifications will pop up:
+
+* **Welcome to Flutter!** is just polite spyware: select _No thanks_.
+* **Frameworks Detected** has only one option: _Configure_. It opens a dialog. Just select _OK_ there.
+* **'Packages get' has not been run** appears at the top of the automatically opened editor for `main.dart`: select _Get dependencies_.
+
+If you miss any notification pop-ups, they can be found again in the _Event Log_ in the bottom right corner.
+
+For now, one more manual one-time adjustment is necessary: Select 
+_Run_ &rarr; _Edit Configurations…_ and in the configuration for `main.dart` find the setting _Build flavor_ and enter the value `development`.
+
+# Running
+
+Before launching the app, several checks are useful to avoid most frequent errors:
+
+* Check that the Rust build finished without errors.
+* Ensure that the virtual Android device is running
+* Select the Android device in the _Flutter Device Selection_ drop-down in the toolbar.
+
+Finally, you can launch the app by selecting either the green _Run_  or the _Debug_ button in the toolbar.
+
+On repeated runs, the `ndk-make.sh` step is only necessary whenever any local Rust code was modified. The Flutter parts are built automatically before the updated app is launched.
