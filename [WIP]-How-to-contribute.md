@@ -3,7 +3,7 @@
 If you plan to contribute to the project, first a big thank you :1st_place_medal:.
 To be able to handle Pull requests (PRs) and other contributions, please adhere to the following rules and hints:
 
-## Issues
+# Issues
 
 * Please perform a basic search if a similar issue already exists. If this is the case please add additional information to the already existing issue, instead of creating a new one
 * Every issue should follow the given templates
@@ -12,11 +12,11 @@ To be able to handle Pull requests (PRs) and other contributions, please adhere 
 _Additional [internal steps and flows](https://confluence-public.open-xchange.com/display/COIPublic/Ticket+Flow) for Open Xchange employees._
 
 
-## Pull requests
+# Pull requests
 
 Pull requests are the way to go to contribute to this project. 
 
-### Create a pull request
+## Create a pull request
 
 To contribute perform the following steps:
 
@@ -41,9 +41,9 @@ To contribute perform the following steps:
 * Use the _Delete branch_ button to remove the feature branch after merging
 * Close related issues on GitHub and if existing in the internal bug tracker
 
-## Git
+# Git
 
-### Branch names
+## Branch names
 
 Please use the following naming scheme for branches:
 
@@ -56,7 +56,7 @@ Please use the following naming scheme for branches:
 _Open Xchange employees please be aware of this special case:_
 * OT-### - Feature branches with no issue in the GitHub repository, but only a JIRA issue number (### = issue number in JIRA)
 
-### Commit messages
+## Commit messages
 
 Please use one of the following prefixes for commit messages:
 
@@ -67,11 +67,11 @@ Please use one of the following prefixes for commit messages:
 * HOTFIX - For important bug fixes
 * DOCU - For documentation fixes
 
-##### Examples
+## Examples
 
 This area contains some examples, which could help in some cases. Feel free to apply your own Git workflow, those examples should just be a help.
 
-###### Rebase your changes onto develop
+#### Rebase your changes onto develop
 To reduce work we recommend to do a [required squash](https://github.com/open-xchange/ox-coi/wiki/%5BWIP%5D-How-to-contribute#squash-everything-into-one-commit) prior the rebase onto develop.
 To rebase your changes update your develop and apply your changes on top. Verify no uncommitted changes are in your workspace. Replace `$branchName` with your branch.
 
@@ -84,7 +84,7 @@ git rebase develop
 
 If merge problems occur fix them before creating a pull request.
 
-###### Squash everything into one commit
+#### Squash everything into one commit
 Verify no uncommitted changes are in your workspace.
 Replace `$branchName` with your branch and `$commitCount` with the amount of commits which should get squashed into one. If you have added 4 commits, the count would be 4.
 
