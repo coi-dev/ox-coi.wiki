@@ -29,9 +29,17 @@ To contribute perform the following steps:
 * Assign a reviewer if it's know who should review a ticket, otherwise leave the field empty 
 * Verify all checks went green after creating the PR, otherwise please fix remaining problems
 
-## Review a pull request
+## Review a pull request (PR)
 
+* Check if all checks are green, if not request adjustments from the PR creator
+* Check if the PR contains only one commit or multiple commits with a valid description why the commits shouldn't get squashed
 * Checkout the given branch 
+* Check the functionality
+* Review the code and add remarks if required
+  * If changes are applied and the PR is updated, start the process from the beginning
+* As soon as functionality and code are ready use the _Rebase and merge_ (if more than one commit exists, but no valid description why, use the _Squash and merge_ button after consulting the PR creator) button to apply the changes
+* Use the _Delete branch_ button to remove the feature branch after merging
+* Close related issue on GitHub and if existing in the internal bug tracker
 
 ## Git
 
@@ -64,7 +72,7 @@ Please use one of the following prefixes for commit messages:
 This area contains some examples, which could help in some cases. Feel free to apply your own Git workflow, those examples should just be a help.
 
 ###### Rebase your changes onto develop
-To reduce work we recommend to do a [required squad](https://github.com/open-xchange/ox-coi/wiki/%5BWIP%5D-How-to-contribute#squash-everything-into-one-commit) prior the rebase onto develop.
+To reduce work we recommend to do a [required squash](https://github.com/open-xchange/ox-coi/wiki/%5BWIP%5D-How-to-contribute#squash-everything-into-one-commit) prior the rebase onto develop.
 To rebase your changes update your develop and apply your changes on top. Verify no uncommitted changes are in your workspace. Replace `$branchName` with your branch.
 
 ```
