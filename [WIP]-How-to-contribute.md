@@ -64,7 +64,7 @@ Please use one of the following prefixes for commit messages:
 This area contains some examples, which could help in some cases. Feel free to apply your own Git workflow, those examples should just be a help.
 
 ###### Rebase your changes onto develop
-To reduce work we recommend to do a required squad prior the rebase onto develop.
+To reduce work we recommend to do a [required squad](https://github.com/open-xchange/ox-coi/wiki/%5BWIP%5D-How-to-contribute#squash-everything-into-one-commit) prior the rebase onto develop.
 To rebase your changes update your develop and apply your changes on top. Verify no uncommitted changes are in your workspace. Replace `$branchName` with your branch.
 
 ```
