@@ -1,42 +1,97 @@
 # General information
 
-If you plan to contribute to the project, first a big thank you :1st_place_medal:. 
+If you plan to contribute to the project, first a big thank you :1st_place_medal:.
 To be able to handle Pull requests (PRs) and other contributions, please adhere to the following rules and hints:
 
 ## Issues
 
-- Please perform a basic search if a similar issue already exists. If this is the case please add additional information to the already existing issue, instead of creating a new one
-- Every issue should follow the given templates
-- Don't hesitate to create new issues, regardless if it is a feature or a bug
+* Please perform a basic search if a similar issue already exists. If this is the case please add additional information to the already existing issue, instead of creating a new one
+* Every issue should follow the given templates
+* Don't hesitate to create new issues, regardless if it is a feature or a bug
 
 _Additional [internal steps and flows](https://confluence-public.open-xchange.com/display/COIPublic/Ticket+Flow) for Open Xchange employees._
- 
-## Git  
+
+
+## Pull requests
+
+Pull requests are the way to go to contribute to this project. 
+
+### Create a pull request
+
+To contribute perform the following steps:
+
+* Fork the repository (skip this step if you are an employee of Open-Xchange)
+* Implement your changes on a feature branch
+  * Squash all commits into one commit
+  * Rebase your commit onto the latest develop
+* Create a pull request for the feature branch
+* Add all required information, requested by the template
+* Assign a reviewer if it's know who should review a ticket, otherwise leave the field empty 
+* Verify all checks went green after creating the PR, otherwise please fix remaining problems
+
+## Review a pull request
+
+* Checkout the given branch 
+
+## Git
 
 ### Branch names
 
 Please use the following naming scheme for branches:
 
-- develop - Branch for continuous development (no direct pushes allowed)
-- master- Stable branch for releases (no direct pushes allowed)
-- issue-###_xxYyZz - Feature branches (### = issue number, xxYyZz = short camel case description of the issue)
-- app-issue-###_xxYyZz - Feature branches in the plugin repository, which are only created because of an issue in the app (if no issue for the plugin exist, ### = issue number in the app repository, xxYyZz = short camel case description of the issue)
-- plugin-issue-###_xxYyZz - Feature branches in the app repository, which are only created because on an issue in the plugin (if no issue for the app exists, ### = issue number in the plugin repository, xxYyZz = short camel case description of the issue)
+* develop - Branch for continuous development (no direct pushes allowed)
+* master- Stable branch for releases (no direct pushes allowed)
+* issue-###_xxYyZz - Feature branches (### = issue number, xxYyZz = short camel case description of the issue)
+* app-issue-###_xxYyZz - Feature branches in the plugin repository, which are only created because of an issue in the app (if no issue for the plugin exist, ### = issue number in the app repository, xxYyZz = short camel case description of the issue)
+* plugin-issue-###_xxYyZz - Feature branches in the app repository, which are only created because on an issue in the plugin (if no issue for the app exists, ### = issue number in the plugin repository, xxYyZz = short camel case description of the issue)
 
 _Open Xchange employees please be aware of this special case:_
-- OT-### - Feature branches with no issue in the GitHub repository, but only a JIRA issue number (### = issue number in JIRA)
+* OT-### - Feature branches with no issue in the GitHub repository, but only a JIRA issue number (### = issue number in JIRA)
 
 ### Commit messages
 
 Please use one of the following prefixes for commit messages:
 
-- #123 - For ticket implementation (123 = GitHub ticket number)
-- If no ticket exists (shouldn't be the case normally)
-  - CLEANUP - For smaller ad hoc adjustments
-  - BUILD - For build related issues
-  - HOTFIX - For important bug fixes
-  - DOCU - For documentation fixes
+* #123 - For ticket implementation (123 = GitHub ticket number)
+* If no ticket exists (shouldn't be the case normally)
+* CLEANUP - For smaller ad hoc adjustments
+* BUILD - For build related issues
+* HOTFIX - For important bug fixes
+* DOCU - For documentation fixes
 
-## Pull requests
+##### Examples
 
-TODO
+This area contains some examples, which could help in some cases. Feel free to apply your own Git workflow, those examples should just be a help.
+
+###### Rebase your changes onto develop
+To reduce work we recommend to do a required squad prior the rebase onto develop.
+To rebase your changes update your develop and apply your changes on top. Verify no uncommitted changes are in your workspace. Replace `$branchName` with your branch.
+
+```
+git checkout develop
+git pull
+git checkout $branchName
+git rebase develop
+```
+
+If merge problems occur fix them before creating a pull request.
+
+###### Squash everything into one commit
+Verify no uncommitted changes are in your workspace.
+Replace `$branchName` with your branch and `$commitCount` with the amount of commits which should get squashed into one. If you have added 4 commits, the count would be 4.
+
+```
+git checkout $branchName
+git rebase -i HEAD~$commitCount
+```
+
+Replace `pick` for all commits which should get squashed with `s`. Most of the time you will keep `pick` for the first commit and use `s` for all other commits.
+
+```
+pick 8ec3b1f OT-454 Autocrypt setup is not sorted correctly into chat list
+s 1a251af clean up
+s 833f323 fix broken tests
+s e9ed6e6 hotfix
+```
+
+Save the file and edit the commit message in the next step. Just keep one commit message, which is relevant and describes which ticket you just tackled. See [How-to-contribute: Commit-messages](https://github.com/open-xchange/ox-coi/wiki/%5BWIP%5D-How-to-contribute#commit-messages) for further information around the commit message.
