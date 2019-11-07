@@ -15,6 +15,12 @@ Additionally we apply the following rules.
 
 ## Naming
 
+### General
+
+* We always use the singular form for naming (use the suffix List or similar for a collection of items)
+  * This applies to classes, methods, variables and so on
+  * Example: `class ChatItem {}`, `var chatItem`, `var chatItemList`, `ChatItem getChatItem()`, `List<ChatItem> getChatItemList()`  
+
 ### Widgets / States / Events
 
 * Stateless and stateful widgets should get no prefix or suffix (e.g. ChatList)
