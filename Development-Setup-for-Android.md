@@ -106,8 +106,10 @@ The source code of the app is distributed over several Git repositories. Current
 ```shell
 cd $GIT
 git clone https://github.com/open-xchange/ox-coi.git
-git clone https://github.com/open-xchange/flutter-deltachat-core.git
+git clone -b ndk20 https://github.com/open-xchange/flutter-deltachat-core.git
 ```
+
+The branch `ndk20` is only needed until the corresponding [pull request](https://github.com/open-xchange/flutter-deltachat-core/pull/54) is merged.
 
 ## Flutter Only
 
@@ -157,7 +159,7 @@ paths = ["tokio-imap", "tokio-imap/imap-proto", "rust-imap"]
 
 [target.armv7-linux-androideabi]
 ar     = "arm-linux-androideabi-ar"
-linker = "armv7a-linux-androideabi16-clang"
+linker = "armv7a-linux-androideabi21-clang"
 
 [target.aarch64-linux-android]
 ar     = "aarch64-linux-android-ar"
@@ -165,7 +167,7 @@ linker = "aarch64-linux-android21-clang"
 
 [target.i686-linux-android]
 ar     = "i686-linux-android-ar"
-linker = "i686-linux-android16-clang"
+linker = "i686-linux-android21-clang"
 
 [target.x86_64-linux-android]
 ar     = "x86_64-linux-android-ar"
