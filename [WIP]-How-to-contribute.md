@@ -67,6 +67,8 @@ Please use one of the following prefixes for commit messages:
 * HOTFIX - For important bug fixes
 * DOCU - For documentation fixes
 
+If a commit handles multiple tickets please add a reference to all tickets.
+
 ## Examples
 
 This area contains some examples, which could help in some cases. Feel free to apply your own Git workflow, those examples should just be a help.
