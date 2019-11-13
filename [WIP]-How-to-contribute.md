@@ -50,22 +50,22 @@ Please use the following naming scheme for branches:
 * develop - Branch for continuous development (no direct pushes allowed)
 * master- Stable branch for releases (no direct pushes allowed)
 * issue-###_xxYyZz - Feature branches (### = issue number, xxYyZz = short camel case description of the issue)
-  * For example: issue-256_addedLoginTests
+  * For example: `issue-256_addedLoginTests`
 * app-issue-###_xxYyZz - Feature branches in the plugin repository, which are only created because of an issue in the app (if no issue for the plugin exist, ### = issue number in the app repository, xxYyZz = short camel case description of the issue)
-  * For example: app-issue-256_addedLoginTests
+  * For example: `app-issue-256_addedLoginTests`
 * plugin-issue-###_xxYyZz - Feature branches in the app repository, which are only created because on an issue in the plugin (if no issue for the app exists, ### = issue number in the plugin repository, xxYyZz = short camel case description of the issue)
-  * For example: plugin-issue-256_addedLoginTests
+  * For example: `plugin-issue-256_addedLoginTests`
 
 _Open Xchange employees please be aware of this special case:_
 * OT-###_xxYyZz - Feature branches with no issue in the GitHub repository, but only a JIRA issue number (### = issue number in JIRA)
-  * For example: OT-256_addedLoginTests
+  * For example: `OT-256_addedLoginTests`
 
 ## Commit messages
 
 Please use one of the following prefixes for commit messages:
 
-* XYZ #123 - For ticket implementation (123 = GitHub ticket number)
-  * For example: Added login tests #256
+* Xx Yy Zz #123 - For ticket implementation (123 = GitHub ticket number)
+  * For example: `Added login tests #256`
 * If no ticket exists (shouldn't be the case normally)
 * CLEANUP - For smaller ad hoc adjustments
 * BUILD - For build related issues
@@ -75,8 +75,8 @@ Please use one of the following prefixes for commit messages:
 If a commit handles multiple tickets please add a reference to all tickets.
 
 _Open Xchange employees please be aware of this special case:_
-* OT-### XYZ - Commits with no issue in the GitHub repository, but only a JIRA issue number (### = issue number in JIRA)
-  * For example: OT-256 Added login tests
+* OT-### Xx Yy Zz - Commits with no issue in the GitHub repository, but only a JIRA issue number (### = issue number in JIRA)
+  * For example: `OT-256 Added login tests`
 
 ## Examples
 
