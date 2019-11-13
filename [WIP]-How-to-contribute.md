@@ -74,6 +74,11 @@ Please use one of the following prefixes for commit messages:
 
 If a commit handles multiple tickets please add a reference to all tickets.
 
+
+_Open Xchange employees please be aware of this special case:_
+* OT-### XYZ - Commits with no issue in the GitHub repository, but only a JIRA issue number (### = issue number in JIRA)
+  * For example: OT-256 Added login tests
+
 ## Examples
 
 This area contains some examples, which could help in some cases. Feel free to apply your own Git workflow, those examples should just be a help.
