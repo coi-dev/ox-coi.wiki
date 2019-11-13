@@ -83,7 +83,7 @@ _Open Xchange employees please be aware of this special case:_
 This area contains some examples, which could help in some cases. Feel free to apply your own Git workflow, those examples should just be a help.
 
 #### Rebase your changes onto develop
-To reduce work we recommend to do a [required squash](https://github.com/open-xchange/ox-coi/wiki/%5BWIP%5D-How-to-contribute#squash-everything-into-one-commit) prior the rebase onto develop.
+To reduce work we recommend to [squash](https://github.com/open-xchange/ox-coi/wiki/%5BWIP%5D-How-to-contribute#squash-everything-into-one-commit) prior the rebase onto develop.
 To rebase your changes update your develop and apply your changes on top. Verify no uncommitted changes are in your workspace. Replace `$branchName` with your branch.
 
 ```
