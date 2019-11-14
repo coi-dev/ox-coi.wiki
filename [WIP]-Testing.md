@@ -9,4 +9,14 @@ Big thank for your reading and your contribution. Feel free to suggest something
 All app testing is based on two packages: ox-coi/test_driver and ox-coi/tools
 * [Test_driver](https://github.com/open-xchange/ox-coi/tree/develop/test_driver) contains logs files, setup and all integration tests. 
 * [Tools](https://github.com/open-xchange/ox-coi/tree/develop/tools) contains other scripts, but only the shell scripts for single and complete integration tests are important to the test.
+
+# How to run the test ?
+The test is the same for all operating systems, where the project is already configured.
+To prepare your operating System to build and start ox-coi app let see [here](https://github.com/open-xchange/ox-coi/wiki).   
+
+* For Ubuntu or Mac user:
+  * clone [ox-coi](https://github.com/open-xchange/ox-coi) repository.
+  * We suppose that your installing flutter version is available.
+
+
  
