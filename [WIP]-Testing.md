@@ -17,7 +17,7 @@ To prepare your operating System to build and start ox-coi app let see [here](ht
 * For ubuntu and Mac users:
   * install [adb](https://wiki.ubuntuusers.de/adb/): this will be use to grant permission on your android emulator before flutter driver driving the tests. Adb is also include in Android SDK Platform-Tools, so you don't need to install it more if your are Android SDK is up to date.
   * install [applesimutils](https://github.com/wix/AppleSimulatorUtils): this will be use to grant permission on your iOS simulator before flutter driver driving the tests.
-  * install [applesimutils](https://github.com/wix/AppleSimulatorUtils): this will be use to grant permission on your iOS simulator before flutter driver driving the tests.
+ 
 
   
 
