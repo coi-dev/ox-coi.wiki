@@ -7,6 +7,6 @@ Big thank for your reading and your contribution. Feel free to suggest something
 # Where to find tests ?
 
 All app testing is based on two packages: ox-coi/test_driver and ox-coi/tools
-* [Test_driver](https://github.com/open-xchange/ox-coi/tree/develop/test_driver)contains logs files, setup and all integration tests. 
-* Tools(https://github.com/open-xchange/ox-coi/tree/develop/tools) contains other scripts, but only the shell scripts for single and complete integration tests are important to the test.
+* [Test_driver] (https://github.com/open-xchange/ox-coi/tree/develop/test_driver)contains logs files, setup and all integration tests. 
+* [Tools](https://github.com/open-xchange/ox-coi/tree/develop/tools) contains other scripts, but only the shell scripts for single and complete integration tests are important to the test.
  
