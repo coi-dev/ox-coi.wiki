@@ -15,8 +15,8 @@ The test is the same for all operating systems, where the project is already con
 To prepare your operating System to build and start ox-coi app let see [here](https://github.com/open-xchange/ox-coi/wiki).   
 
 * For Ubuntu or Mac user:
-  * clone [ox-coi](https://github.com/open-xchange/ox-coi) repository.
-  * We suppose that your installing flutter version is available.
+  *  
+  *  
 
 
  
