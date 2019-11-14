@@ -14,9 +14,9 @@ All app testing is based on two packages: ox-coi/test_driver and ox-coi/tools
 The test is the same for all operating systems, where the project is already configured.
 To prepare your operating System to build and start ox-coi app let see [here](https://github.com/open-xchange/ox-coi/wiki).   
 
-* For Ubuntu or Mac user:
-  *  
-  *  
+* For ubuntu user:
+  * install [adb](https://wiki.ubuntuusers.de/adb/): this will be use to grant permission on your android emulator before flutter driver driving the tests.
+  * install [applesimutils](https://github.com/wix/AppleSimulatorUtils): this will be use to grant permission on your iOS simulator before flutter driver driving the tests.
 
 
  
