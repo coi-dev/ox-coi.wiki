@@ -21,7 +21,7 @@ To prepare your operating System to build and start ox-coi app let see [here](ht
 this will start only the **login_test.dart**: 
 
 ``` ./test.runSingleIntegrationTest.sh android emulator-5554 com.openxchange.oxcoi.dev login_test.dart ```
-* For **full integration** test run this: This will run one by one all integrations test we have in the /tools directory. A log file is also available in /test_driver/logs/. 
+* For **full integration** test run this: This will run one by one all integration tests we have in the /tools directory. A log file is also available in /test_driver/logs/. 
 
 ``` ./test.runIntegrationTests.sh android emulator-5554 com.openxchange.oxcoi.dev ```
  
