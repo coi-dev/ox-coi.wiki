@@ -19,6 +19,7 @@ To prepare your operating System to build and start ox-coi app let see [here](ht
 
 * Open terminal and move to the tools directory in the project and run the test you want.
 * For single integration test run this: 
+For example let's run the login_test.dart:
 
 ``` ./test.runSingleIntegrationTest.sh android emulator-5554 com.openxchange.oxcoi.dev login_test.dart ```
 * For full integration test run this: 
