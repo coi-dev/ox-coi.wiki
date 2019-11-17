@@ -43,7 +43,9 @@ Understanding the flow during tests are running is very important, because it ma
 * Grant all permissions to get access to all devices we need to test: like microphone, calendar, camera, etc.
 
   For Android: 
-```await Process.run(
+
+```
+await Process.run(
       adbPath,
       [
         '-s',
@@ -54,7 +56,9 @@ Understanding the flow during tests are running is very important, because it ma
         appId,
         permission,
       ],
-    ); ```
+    );
+```
+
 * Start the  driver 
 * The driver started the app and take control of all describing task.
 
