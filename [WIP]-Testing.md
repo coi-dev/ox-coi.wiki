@@ -59,7 +59,7 @@ await Process.run(
     );
 ```
 
-  For IOS applesimutils:
+    For IOS applesimutils:
 
   ```
 
