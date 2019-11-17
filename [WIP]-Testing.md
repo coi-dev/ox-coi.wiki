@@ -8,7 +8,7 @@ Big thank for your reading and your contribution. Feel free to suggest something
 
 All app testing is based on two packages: ox-coi/test_driver and ox-coi/tools
 * [Test_driver](https://github.com/open-xchange/ox-coi/tree/develop/test_driver) contains logs files, setup and all integration tests. 
-* [Tools](https://github.com/open-xchange/ox-coi/tree/develop/tools) contains other scripts, but only the shell scripts for single and complete integration tests are important to run the tests. This is the way to automate all single tests. 
+* [Tools](https://github.com/open-xchange/ox-coi/tree/develop/tools) contains other scripts, but only the shell scripts for single and complete integration tests are important to run the tests. This is the way to automate all single tests. The using IDE here is Android Studio.
 
 # How to run the test ?
 The way to run tests for ox-coi are the same for all operating systems, where the project is already configured.
@@ -39,9 +39,7 @@ This will run one by one all integration tests we have in the /tools directory. 
  
 # How to write integration tests with flutter_driver ?
 Understanding the flow during tests are running is very important, because it make easy the way to write it. Running test consist in four important steps.
-* Start Simulator or Emulator
- 
-  Simulator oder Emulator are easy to install or to start with Android Studio.
+* Start Simulator or Emulator: this is not difficult in Android Studio to install or to start.
 * Grant all permissions to get access to all devices we need to test: like microphone, calendar, camera, etc.
 * Start the  driver 
 * The driver started the app and take control of all describing task.
