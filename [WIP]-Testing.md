@@ -42,7 +42,7 @@ Understanding the flow during tests are running is very important, because it ma
 * Start Simulator or Emulator: this is not difficult in Android Studio to start. Just klick of the Android visual device manager (AVD) icon, choose and start the devise you want to use.
 * Grant all permissions to get access to all devices we need to test: like microphone, calendar, camera, etc.
 
-  For Android: 
+  For Android with adb: 
 
 ```
 await Process.run(
@@ -59,8 +59,9 @@ await Process.run(
     );
 ```
 
-  For IOS:
-  ```    applesimutils --byId {deviceId} --bundle {appId} --setPermissions "camera=YES, contacts=YES, calendar=YES, photos=YES, speech=YES, microphone=YES, medialibrary=YES, notifications=YES, faceid=YES, homekit=YES, location=always, reminders=unset, motion=YES"
+  For IOS applesimutils:
+  ```   
+applesimutils --byId {deviceId} --bundle {appId} --setPermissions "camera=YES, contacts=YES, calendar=YES, photos=YES, speech=YES, microphone=YES, medialibrary=YES, notifications=YES, faceid=YES, homekit=YES, location=always, reminders=unset, motion=YES"
 
  ```
 * Start the  driver 
