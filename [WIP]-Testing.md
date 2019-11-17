@@ -42,21 +42,13 @@ Understanding the flow during tests are running is very important, because it ma
 * Start Simulator or Emulator: this is not difficult in Android Studio to start. Just klick of the Android visual device manager (AVD) icon, choose and start the devise you want to use.
 * Grant all permissions to get access to all devices we need to test: like microphone, calendar, camera, etc.
 
-  For Android with adb: 
+  Example: For Android emulator-554 the 'android.permission.RECORD_AUDIO' is grant here: 
 
 ```
-await Process.run(
-      adbPath,
-      [
-        '-s',
-        deviceId,
-        'shell',
-        'pm',
-        'grant',
-        appId,
-        permission,
-      ],
-    );
+await Process.run(adbPath,[ '-s',deviceId, 'shell','pm','grant', appId, permission,],);
+
+await Process.run(adbPath,[ '-s',emulator-5554, 'shell','pm','grant',appId, 'android.permission.RECORD_AUDIO',],);
+
 ```
 
     For IOS applesimutils:
