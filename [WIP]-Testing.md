@@ -8,14 +8,14 @@ Big thank for your reading and your contribution. Feel free to suggest something
 
 All app testing is based on two packages: ox-coi/test_driver and ox-coi/tools
 * [Test_driver](https://github.com/open-xchange/ox-coi/tree/develop/test_driver) contains logs files, setup and all integration tests. 
-* [Tools](https://github.com/open-xchange/ox-coi/tree/develop/tools) contains other scripts, but only the shell scripts for single and complete integration tests are important to the test.
+* [Tools](https://github.com/open-xchange/ox-coi/tree/develop/tools) contains other scripts, but only the shell scripts for single and complete integration tests are important to run the tests. This is the way to automate all single tests. 
 
 # How to run the test ?
-Tests are the same for all operating systems, where the project is already configured.
-To prepare your operating System to build and start ox-coi app let see [here](https://github.com/open-xchange/ox-coi/wiki).   
+The way to run tests are the same for all operating systems, where the project is already configured.
+To prepare your operating System to build and start ox-coi app let see [here](https://github.com/open-xchange/ox-coi/wiki). Generally to you can can find a really good guide line [here](https://flutter.dev/docs/cookbook/testing/integration/introduction) how to run integration tests with flutter_driver.  
 
 * **Prerequisite**:
-  * **install** [adb](https://wiki.ubuntuusers.de/adb/) and [applesimutils](https://github.com/wix/AppleSimulatorUtils): this will be use to grant permission on your android emulator and iOS simulator respectively, before flutter driver driving the tests. Adb is also include in Android SDK Platform-Tools, so you don't need to install it more if your are Android SDK is up to date.
+  * **install** [adb](https://wiki.ubuntuusers.de/adb/) and [applesimutils](https://github.com/wix/AppleSimulatorUtils): this will be use to grant permission on your android emulator and iOS simulator respectively, before flutter driver driving the tests. Adb is also include in Android SDK Platform-Tools, so you don't need to install it more if your are Android SDK is up to date. 
 
 * Open terminal and move to the tools directory in the project and run the test you want. 
 
