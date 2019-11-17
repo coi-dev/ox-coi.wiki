@@ -58,7 +58,7 @@ applesimutils --byId {deviceId} --bundle {appId} --setPermissions "camera=YES, c
 
 ```
 
-* **Start the  driver **
+* **Start the  driver**
 * **The driver started the app and take control of all describing task**.
 
  
