@@ -39,8 +39,22 @@ This will run one by one all integration tests we have in the /tools directory. 
  
 # How to write integration tests with flutter_driver ?
 Understanding the flow during tests are running is very important, because it make easy the way to write it. Running test consist in four important steps.
-* Start Simulator or Emulator: this is not difficult in Android Studio to install or to start.
+* Start Simulator or Emulator: this is not difficult in Android Studio to start. Just klick of the Android visual device manager (AVD) icon, choose and start the devise you want to use.
 * Grant all permissions to get access to all devices we need to test: like microphone, calendar, camera, etc.
+
+  For Android: 
+```await Process.run(
+      adbPath,
+      [
+        '-s',
+        deviceId,
+        'shell',
+        'pm',
+        'grant',
+        appId,
+        permission,
+      ],
+    ); ```
 * Start the  driver 
 * The driver started the app and take control of all describing task.
 
