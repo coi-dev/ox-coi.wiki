@@ -38,7 +38,7 @@ This will start only the **login_test.dart**
 This will run one by one all integration tests we have in the /tools directory. A log file is also available in /test_driver/logs 
  
 # How to write integration tests with flutter_driver ?
-Understanding the flow during test are running is very important, because it make easy the way to write tests. It is four important steps.
+Understanding the flow during tests are running is very important, because it make easy the way to write it. It is four important steps.
 * Start Simulator or Emulator 
 * Grant all permissions to get access to all devices we need to test: like microphone, calendar, camera, etc.
 * Start the  driver 
