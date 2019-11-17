@@ -50,7 +50,7 @@ await Process.run(adbPath,[ '-s',emulator-5554, 'shell','pm','grant',appId, 'and
 
 ```
 
-  The same and more permission below, for IOS using applesimutils:
+    The same and more permission below, for IOS using applesimutils:
 
   ```
 
