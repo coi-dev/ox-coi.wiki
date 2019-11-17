@@ -11,7 +11,7 @@ All app testing is based on two packages: ox-coi/test_driver and ox-coi/tools
 * [Tools](https://github.com/open-xchange/ox-coi/tree/develop/tools) contains other scripts, but only the shell scripts for single and complete integration tests are important to run the tests. This is the way to automate all single tests. 
 
 # How to run the test ?
-The way to run tests are the same for all operating systems, where the project is already configured.
+The way to run tests for ox-coi are the same for all operating systems, where the project is already configured.
 To prepare your operating System to build and start ox-coi app let see [here](https://github.com/open-xchange/ox-coi/wiki). Generally you can find a really good guide line of the [flutter official homepage](https://flutter.dev/docs/cookbook/testing/integration/introduction) how to run integration tests with flutter_driver.  
 
 * **Prerequisite**:
