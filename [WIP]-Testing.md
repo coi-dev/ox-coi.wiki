@@ -11,7 +11,7 @@ All app testing is based on two packages: ox-coi/test_driver and ox-coi/tools
 * [Tools](https://github.com/open-xchange/ox-coi/tree/develop/tools) contains other scripts, but only the shell scripts for single and complete integration tests are important to the test.
 
 # How to run the test ?
-The test is the same for all operating systems, where the project is already configured.
+Tests are the same for all operating systems, where the project is already configured.
 To prepare your operating System to build and start ox-coi app let see [here](https://github.com/open-xchange/ox-coi/wiki).   
 
 * **Prerequisite**:
