@@ -48,8 +48,7 @@ Understanding the flow during tests are running is very important, because it ma
 
 await Process.run(adbPath,[ '-s',emulator-5554, 'shell','pm','grant',appId, 'android.permission.RECORD_AUDIO',],);
 
-```
-       The same and more permission below, for IOS using applesimutils:
+```   The same and more permission below, for IOS using applesimutils:
 
   ```
 
