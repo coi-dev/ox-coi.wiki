@@ -41,7 +41,7 @@ This will run one by one all integration tests we have in the /tools directory. 
 Understanding the flow during tests are running is very important, because it make easy the way to write it. Running test consist in four important steps.
 * Start Simulator or Emulator
  
-Simulator oder Emulator are easy to install or to start with Android Studio.
+  Simulator oder Emulator are easy to install or to start with Android Studio.
 * Grant all permissions to get access to all devices we need to test: like microphone, calendar, camera, etc.
 * Start the  driver 
 * The driver started the app and take control of all describing task.
