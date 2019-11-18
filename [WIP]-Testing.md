@@ -47,7 +47,7 @@ In all cases test writing and Running consists of 5 steps, but the first way to 
     4 - Test the important scenario      
     5 - Disconnect the flutter_driver  
 
-* **Create the instrumented app**.  
+**1. Create the instrumented app ** 
 The [instrumented app](https://github.com/open-xchange/ox-coi/blob/develop/test_driver/setup/app.dart) has two principal tasks, which are: **To enable flutter driver extensions** and **run the app** where we want to test UI. Run the below command from the root of the project 
   * will **build** the --target app.dart for the given device 
   * **installs** it on the emulator or simulator   
@@ -57,8 +57,8 @@ The [instrumented app](https://github.com/open-xchange/ox-coi/blob/develop/test_
 flutter drive -d ${deviceId} --target=test_driver/setup/app.dart --driver=${test_file.dart} 
 ```
 
-* **Install Setup** 
-   * **Grant all permissions** to get access to all devices you need to test: like microphone, calendar, camera, etc, while the flutter_driver has only access to the app and not to the device.                There is a **fundamental difference** between adb and applesimutils. While adb does **not require a restart** of the device when installing permissions on Android Emulator, the device **must be restarted** after installing Permission with appsimultil on the IOS Simulator. And when restarting the Device, flutter_driver loses connection to the app. Then once the test is launches and the permissions are installed, then flutter_driver can connect itself with the app, and has the task to check the UI element and functionalities using [SerializableFinders](https://api.flutter.dev/flutter/flutter_driver/CommonFinders-class.html). This is why the permission of IOS Simulator is done in the shell script, each time before the installation of the app and start of the test. The app is uninstalled at the end of every test from the IOS device. 
+**2.  Install Setup**  
+**Grant all permissions** to get access to all devices you need to test: like microphone, calendar, camera, etc, while the flutter_driver has only access to the app and not to the device.                There is a **fundamental difference** between adb and applesimutils. While adb does **not require a restart** of the device when installing permissions on Android Emulator, the device **must be restarted** after installing Permission with appsimultil on the IOS Simulator. And when restarting the Device, flutter_driver loses connection to the app. Then once the test is launches and the permissions are installed, then flutter_driver can connect itself with the app, and has the task to check the UI element and functionalities using [SerializableFinders](https://api.flutter.dev/flutter/flutter_driver/CommonFinders-class.html). This is why the permission of IOS Simulator is done in the shell script, each time before the installation of the app and start of the test. The app is uninstalled at the end of every test from the IOS device. 
 
 // **Import dart input and output library.** 
 ```
@@ -116,8 +116,10 @@ Specially for IOS the below permissions will be grant in  the shell script using
 applesimutils --byId {deviceId} --bundle {appId} --setPermissions "camera=YES, contacts=YES, calendar=YES, photos=YES, speech=YES, microphone=YES, medialibrary=YES, notifications=YES, faceid=YES, homekit=YES, location=always, reminders=unset, motion=YES"
 ```
 
-* **Create SerializableFinders to locate specific widgets**
-* **The connected flutter_driver proceed the test**.
+**3. Create SerializableFinders to locate specific widgets.**    
+**4. Test the important scenario.**    
+**5. The connected flutter_driver proceed the test.** 
+ 
 
  
 
