@@ -1,6 +1,6 @@
 # General information
 
-In this part we are presented tests for ox-coi app, they base on flutter_drive from Flutter. Flutter_driver library provides API to test Flutter applications that run on real devices and emulators. 
+In this part we are presented UI tests for ox-coi app, they base on flutter_drive from Flutter. Flutter_driver library provides API to test Flutter applications that run on real devices and emulators. 
 If you don't now something about flutter_drive, don't worry ! You can learn more about it [here](https://flutter.dev/docs/cookbook/testing/integration/introduction).
 Big thank for your reading and your contribution. Feel free to suggest something.
 
