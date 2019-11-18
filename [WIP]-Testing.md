@@ -35,7 +35,7 @@ This will start only the **login_test.dart**
  ./test.runIntegrationTests.sh android emulator-5554 com.openxchange.oxcoi.dev 
 
 ```
-This will run one by one all integration tests we have in the /tools directory. A log file is also available in /test_driver/logs 
+This will run one by one all integration tests, which are in the /tools directory. A log file is also available in /test_driver/logs 
  
 # How to write integration tests with flutter_driver ?
 Understanding the flow during tests are running is very important, because it make easy the way to write it. Running test consist in four important steps.
