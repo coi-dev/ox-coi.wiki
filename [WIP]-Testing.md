@@ -6,7 +6,7 @@ Big thank for your reading and your contribution. Feel free to suggest something
 
 # Where to find tests ?
 
-All app testing is based on two packages and one extra file: ox-coi/test_driver and ox-coi/tools and keyMapping.
+All app testing is based on two packages and one file: ox-coi/test_driver and ox-coi/tools and keyMapping.
 * [Test_driver](https://github.com/open-xchange/ox-coi/tree/develop/test_driver) contains **logs** and **setup** folder, and **all integration tests**. Setup folder contains needed files for before during and after running the tests.
 * [Tools](https://github.com/open-xchange/ox-coi/tree/develop/tools) contains other scripts, but only the shell scripts for single and complete integration tests are important to run the tests. This is the way to automate all single tests. The using IDE here is Android Studio.
 * [keyMapping.dart](https://github.com/open-xchange/ox-coi/blob/develop/lib/src/utils/keyMapping.dart) contains keys which the driver need to find UI elements.
@@ -43,6 +43,7 @@ Understanding the flow during tests are running is very important, because it ma
 * **Start Simulator or Emulator**: this is not difficult in Android Studio. Just klick of the Android visual device manager (AVD) icon, choose and start the devise you want to use.
 
 * **Grant all permissions** to get access to all devices you need to test: like microphone, calendar, camera, etc.
+There is a fundamental difference between adb and applesimutils. While adb does **not require** a restart of the device when installing permissions on Android Emulator, the device **must be restarted** after installing Permission with appsimultil on the IOS Simulator. And when restarting the ready-started driver loses the tracks of the Simulator. Then once the test is started, he should install the permissions and then start the driver. The driver then has the task to start the app and to check the UI element and functionalities, this is why the permission of IOS Simulator is done in the shell script, each time before the start of the test and the app at the end of the test from the device is uninstalled.
 
 Example: For **Android emulator-554** the **'android.permission.RECORD_AUDIO'** is grant here: 
 
@@ -61,6 +62,7 @@ applesimutils --byId {deviceId} --bundle {appId} --setPermissions "camera=YES, c
 ```
 
 * **Start the  driver**
+One the driver is started, 
 * **The driver started the app and take control of all describing task**.
 
  
