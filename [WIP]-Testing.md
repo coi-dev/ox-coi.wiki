@@ -33,18 +33,22 @@ This will start only the **login_test.dart**
 
 ```
 
- ./test.runIntegrationTests.sh android emulator-5554 com.openxchange.oxcoi.dev 
+ /test.runIntegrationTests.sh android emulator-5554 com.openxchange.oxcoi.dev 
 
 ```
 This will run one by one all integration tests, which are in the /tools directory. A log file is also available in /test_driver/logs 
  
 # How to write integration tests with flutter_driver ?
-Understanding the flow during tests are running is very important, because it make easy the way to write it.  Running test consist in four important steps.
-* **Start Simulator or Emulator**: this is not difficult in Android Studio. Just klick of the Android visual device manager (AVD) icon, choose and start the devise you want to use.
+The first way to do is to import the [flutter_driver dependencies](https://github.com/open-xchange/ox-coi/blob/develop/pubspec.yaml), and then to create the instrumented [app](https://github.com/open-xchange/ox-coi/blob/develop/test_driver/setup/app.dart). The instrumented app has two principal tasks, which are: To enable flutter driver extensions and run the app where we want to test UI. 
 
-* **Grant all permissions** to get access to all devices you need to test: like microphone, calendar, camera, etc.               There is a **fundamental difference** between adb and applesimutils. While adb does **not require a restart** of the device when installing permissions on Android Emulator, the device **must be restarted** after installing Permission with appsimultil on the IOS Simulator. And when restarting the Device, driver loses the tracks of the Simulator. Then once the test is started, he should install the permissions and then start the driver. The driver then has the task to start the app and to check the UI element and functionalities, this is why the permission of IOS Simulator is done in the shell script, each time before the start of the test and the app at the end of the test from the device is uninstalled. 
+* **Start the instrumented app**
+
+```
+flutter drive -d ${deviceId} --target=test_driver/setup/app.dart --driver=${test_file} 
+```
+* **Grant all permissions** to get access to all devices you need to test: like microphone, calendar, camera, etc.               There is a **fundamental difference** between adb and applesimutils. While adb does **not require a restart** of the device when installing permissions on Android Emulator, the device **must be restarted** after installing Permission with appsimultil on the IOS Simulator. And when restarting the Device, driver loses the tracks of the Simulator. Then once the test is started, he should install the permissions and then start the driver. The driver then has the task to start the app and to check the UI element and functionalities, this is why the permission of IOS Simulator is done in the shell script, each time before the installation and start of the test and the app at the end of the test from the device is uninstalled. 
   
-The call to the **main()** of the [main_test_setup.dart](https://github.com/open-xchange/ox-coi/blob/develop/test_driver/setup/main_test_setup.dart) class installs the adb permissions on the device. An example of this can be understood as follows.  
+The call to the **main()** of the [main_test_setup.dart](https://github.com/open-xchange/ox-coi/blob/develop/test_driver/setup/main_test_setup.dart) class installs the adb permissions on the Android device. An example of this can be understood as follows.  
 
 For **Android emulator-554** the **'android.permission.RECORD_AUDIO'** is grant here: 
 
@@ -62,9 +66,17 @@ applesimutils --byId {deviceId} --bundle {appId} --setPermissions "camera=YES, c
 
 ```
 
-* **Start the  driver**
-Once the driver is started, 
-* **The driver started the app and take control of all describing task**.
+* **Start the  flutter_driver**.  
+The driver is started and connected as follows.  
+```
+FlutterDriver _driver;
+driver = await FlutterDriver.connect();
+driver.setSemantics(true, timeout: timeout);  
+``` 
+The last line is not necessary and depends on how long time you need the connected driver. It resets the native timeout with the given timeout before the flutter_driver install and start the  app. But anyway it is possible to reset timeout during flutter_driver is driving the test.
+
+
+* **The connected flutter_driver proceed the test**.
 
  
 
