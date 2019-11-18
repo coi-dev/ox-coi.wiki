@@ -42,9 +42,11 @@ This will run one by one all integration tests, which are in the /tools director
 Understanding the flow during tests are running is very important, because it make easy the way to write it.  Running test consist in four important steps.
 * **Start Simulator or Emulator**: this is not difficult in Android Studio. Just klick of the Android visual device manager (AVD) icon, choose and start the devise you want to use.
 
-* **Grant all permissions** to get access to all devices you need to test: like microphone, calendar, camera, etc.               There is a **fundamental difference** between adb and applesimutils. While adb does **not require a restart** of the device when installing permissions on Android Emulator, the device **must be restarted** after installing Permission with appsimultil on the IOS Simulator. And when restarting the Device, driver loses the tracks of the Simulator. Then once the test is started, he should install the permissions and then start the driver. The driver then has the task to start the app and to check the UI element and functionalities, this is why the permission of IOS Simulator is done in the shell script, each time before the start of the test and the app at the end of the test from the device is uninstalled.
+* **Grant all permissions** to get access to all devices you need to test: like microphone, calendar, camera, etc.               There is a **fundamental difference** between adb and applesimutils. While adb does **not require a restart** of the device when installing permissions on Android Emulator, the device **must be restarted** after installing Permission with appsimultil on the IOS Simulator. And when restarting the Device, driver loses the tracks of the Simulator. Then once the test is started, he should install the permissions and then start the driver. The driver then has the task to start the app and to check the UI element and functionalities, this is why the permission of IOS Simulator is done in the shell script, each time before the start of the test and the app at the end of the test from the device is uninstalled. 
+  
+The call to the **main()** of the [main_test_setup.dart](https://github.com/open-xchange/ox-coi/blob/develop/test_driver/setup/main_test_setup.dart) class installs the adb permissions on the device. An example of this can be understood as follows.  
 
-Example: For **Android emulator-554** the **'android.permission.RECORD_AUDIO'** is grant here: 
+For **Android emulator-554** the **'android.permission.RECORD_AUDIO'** is grant here: 
 
 ``` 
 
@@ -52,7 +54,7 @@ await Process.run(adbPath,[ '-s',emulator-5554, 'shell','pm','grant',appId, 'and
 
 ```   
 
-The same and more permission below, for IOS using [applesimutils](https://github.com/wix/AppleSimulatorUtils):
+The same and more permission below, for IOS using [applesimutils](https://github.com/wix/AppleSimulatorUtils), but this will be run from the shell script:
 
   ```
 
