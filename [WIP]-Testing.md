@@ -41,7 +41,7 @@ This will run one by one all integration tests, which are in the /tools director
 Understanding the flow during tests are running is very important, because it make easy the way to write it. Running test consist in four important steps.
 * **Start Simulator or Emulator**: this is not difficult in Android Studio. Just klick of the Android visual device manager (AVD) icon, choose and start the devise you want to use.
 
-* **Grant all permissions** to get access to all devices we need to test: like microphone, calendar, camera, etc.
+* **Grant all permissions** to get access to all devices you need to test: like microphone, calendar, camera, etc.
 
 Example: For **Android emulator-554** the **'android.permission.RECORD_AUDIO'** is grant here: 
 
