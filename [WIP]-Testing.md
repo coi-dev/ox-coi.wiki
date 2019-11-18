@@ -44,7 +44,7 @@ Understanding the flow during tests are running is very important, because it ma
 
 * **Grant all permissions** to get access to all devices you need to test: like microphone, calendar, camera, etc.
 
-  *There is a fundamental difference between adb and applesimutils. While adb does **not require** a restart of the device when installing permissions on Android Emulator, the device **must be restarted** after installing Permission with appsimultil on the IOS Simulator. And when restarting the ready-started driver loses the tracks of the Simulator. Then once the test is started, he should install the permissions and then start the driver. The driver then has the task to start the app and to check the UI element and functionalities, this is why the permission of IOS Simulator is done in the shell script, each time before the start of the test and the app at the end of the test from the device is uninstalled.
+  * There is a fundamental difference between adb and applesimutils. While adb does **not require** a restart of the device when installing permissions on Android Emulator, the device **must be restarted** after installing Permission with appsimultil on the IOS Simulator. And when restarting the ready-started driver loses the tracks of the Simulator. Then once the test is started, he should install the permissions and then start the driver. The driver then has the task to start the app and to check the UI element and functionalities, this is why the permission of IOS Simulator is done in the shell script, each time before the start of the test and the app at the end of the test from the device is uninstalled.
 
 Example: For **Android emulator-554** the **'android.permission.RECORD_AUDIO'** is grant here: 
 
