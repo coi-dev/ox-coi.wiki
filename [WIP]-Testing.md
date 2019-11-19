@@ -7,18 +7,18 @@ Big thank for your reading and your contribution. Feel free to suggest something
 # Where to find tests ?
 
 All app testing is based on two packages and one file: ox-coi/test_driver and ox-coi/tools and keyMapping.
-* [Test_driver](https://github.com/open-xchange/ox-coi/tree/develop/test_driver) contains **logs** and **setup** folder, and **all integration tests**. Setup folder contains needed files for before during and after running the tests.
+* [Test_driver](https://github.com/open-xchange/ox-coi/tree/develop/test_driver) contains **logs** and **setup** folder, and **all integration tests**. Setup folder contains needed files for before during and after running the tests. Very important for this project is that only test_files and other folder have to be find in test_driver, then automate shell script considers that configuration. Other folder like setup can contain every type of file.
 * [Tools](https://github.com/open-xchange/ox-coi/tree/develop/tools) contains other scripts, but only the shell scripts for single and complete integration tests are important to run the tests. This is the way to automate all single tests. The using IDE here is Android Studio.
 * [keyMapping.dart](https://github.com/open-xchange/ox-coi/blob/develop/lib/src/utils/keyMapping.dart) contains keys which the driver need to find UI elements.
 
 # How to run the test ?
 The way to run tests for ox-coi are the same for all operating systems, where the project is already configured.
-To prepare your operating System to build and start ox-coi app let see [here](https://github.com/open-xchange/ox-coi/wiki). Generally you can find a really good guide line of the [flutter official homepage](https://flutter.dev/docs/cookbook/testing/integration/introduction) how to run integration tests with flutter_driver.  
+To prepare operating System to build and start ox-coi app let see [here](https://github.com/open-xchange/ox-coi/wiki). Generally a really good guide line how to run integration tests with flutter driver can be find of the [flutter official homepage](https://flutter.dev/docs/cookbook/testing/integration/introduction)   
 
 * **Prerequisite**:
-  * **install** Android Debug Bridge([adb](https://wiki.ubuntuusers.de/adb/)) and [applesimutils](https://github.com/wix/AppleSimulatorUtils): this will be use to grant permission on your android emulator and iOS simulator respectively, before flutter driver driving the tests. Adb is also include in Android SDK Platform-Tools, so you don't need to install it more if your are Android SDK is up to date. 
+  * **install** Android Debug Bridge([adb](https://wiki.ubuntuusers.de/adb/)) only if you want to run test for Android Platform and [applesimutils](https://github.com/wix/AppleSimulatorUtils) just for IOS Platform: both will be use to grant permission on android emulator, or on iOS simulator respectively, before flutter_driver driving the tests. Adb is also include in Android SDK Platform-Tools, so it didn't need to be install more, if Android SDK is up to date, but applesimutils have to be installed extra on IOS device.
 
-* **Open terminal** and move to the tools directory in the project and run the test you want. 
+* **Open terminal** and move to the tools directory in the project and run the needed tests. 
 
 * For **single integration** test run: 
 
@@ -109,7 +109,7 @@ The complete code could be see in the [main_test_setup.dart](https://github.com/
 
 Specially for IOS the below permissions will be grant in  the shell script using [applesimutils](https://github.com/wix/AppleSimulatorUtils).
 
-  ```
+```
 applesimutils --byId {deviceId} --bundle {appId} --setPermissions "camera=YES, contacts=YES, calendar=YES, photos=YES, speech=YES, microphone=YES, medialibrary=YES, notifications=YES, faceid=YES, homekit=YES, location=always, reminders=unset, motion=YES"
 ```
 
@@ -125,33 +125,13 @@ key: Key(testUserNameUserProfile)
 The use see like:
 
 ```
-
 SerializableFinder userSettingsUsernameLabelFinder = find.byValueKey(keyUserSettingsUserSettingsUsernameLabel);
 SerializableFinder userProfileUserNameTextFinder = find.text(testUserNameUserProfile);
-
 ```
 
 **4. Test the scenario you want.**   
 ```
-import 'package:flutter_driver/flutter_driver.dart';
-import 'package:ox_coi/src/utils/keyMapping.dart';
-import 'package:test/test.dart';
-import 'package:test_api/src/backend/invoker.dart';
-
-import 'setup/global_consts.dart';
-import 'setup/helper_methods.dart';
-import 'setup/main_test_setup.dart';
-
-void main() {
-  group('Ox coi test.', () {
-    // Setup for the test.
-    Setup setup = new Setup(driver);
-    setup.main(timeout);
-
-    SerializableFinder userSettingsUsernameLabelFinder = find.byValueKey(keyUserSettingsUserSettingsUsernameLabel);
-    SerializableFinder userProfileUserNameTextFinder = find.text(testUserNameUserProfile);
-
-    test('Test create profile integration tests.', () async {
+      test('Test create profile integration tests.', () async {
       await getAuthentication(
         setup.driver,
         signInFinder,
@@ -161,7 +141,6 @@ void main() {
         providerPasswordFinder,
         realPassword,
       );
-
       await catchScreenshot(setup.driver, 'screenshots/signInDone.png');
       await setup.driver.waitFor(chatWelcomeFinder);
       await setup.driver.tap(profileFinder);
@@ -186,8 +165,6 @@ void main() {
       await catchScreenshot(setup.driver, 'screenshots/UserChangeProfile.png');
       await navigateTo(setup.driver, chat);
     });
-  });
-}
 ``` 
  
 
