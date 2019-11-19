@@ -44,7 +44,7 @@ In all cases test writing and Running consists of 5 steps, but the first way to 
     1 - Create the instrumented app    
     2 - Install setup (like: Grant all permissions, etc.)    
     3 - Create SerializableFinders to locate specific widgets
-    4 - Test the important scenario      
+    4 - Test the scenario you want      
     5 - Disconnect the flutter_driver  
 
 **1. Create the instrumented app ** 
@@ -136,7 +136,7 @@ SerializableFinder userProfileUserNameTextFinder = find.text(testUserNameUserPro
 
 ```
 
-**4. Test the important scenario.**   
+**4. Test the scenario you want.**   
 ```
 import 'package:flutter_driver/flutter_driver.dart';
 import 'package:ox_coi/src/utils/keyMapping.dart';
@@ -177,7 +177,9 @@ void main() {
       await setup.driver.tap(userProfileEditRaisedButtonFinder);
       Invoker.current.heartbeat();
       print('\nGet user Edit user settings to edit username.');
+
       await setup.driver.tap(userSettingsUsernameLabelFinder);
+
       await setup.driver.enterText(testUserNameUserProfile);
       print('\nGet Profile after changes saved and check changes.');
       await setup.driver.tap(userSettingsCheckIconButtonFinder);
@@ -192,7 +194,6 @@ void main() {
   });
 }
 ``` 
-**5. The connected flutter_driver proceed the test.** 
  
 
  
