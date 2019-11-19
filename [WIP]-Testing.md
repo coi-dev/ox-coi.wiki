@@ -24,10 +24,10 @@ To prepare operating System to build and start ox-coi app let see [here](https:/
 
 * **For Single and full test**: 
 
-**Single test**  
+**Single test:**  
 ```/test.runSingleIntegrationTest.sh (android, ios) (Emulator / device id) (App id / bundle identifier)   (test_file.dart)```
 
-**Full test**     
+**Full test:**     
 ```/test.runIntegrationTests.sh (android, ios) (Emulator / device id) (App id / bundle identifier)```
 
 ```
