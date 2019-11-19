@@ -22,24 +22,32 @@ To prepare operating System to build and start ox-coi app let see [here](https:/
 
 * **Open terminal** and move to the tools directory in the project and run the needed tests. 
 
-* For **single integration** test run: 
+* **For Single and full test**: 
 
-``` 
-/test.runSingleIntegrationTest.sh android emulator-5554 com.openxchange.oxcoi.dev login_test.dart 
+**Single test**  
+```/test.runSingleIntegrationTest.sh (android, ios) (Emulator / device id) (App id / bundle identifier)   (test_file.dart)```
 
-1. parameter:     Target [android, ios]
-2. parameter:     Emulator / device id [One of the devices listed when executing 'flutter devices'. Use one of the      
-                  entries from the second column.]
+**Full test**     
+```/test.runIntegrationTests.sh (android, ios) (Emulator / device id) (App id / bundle identifier)```
+
+```
+1. parameter:     Target [android, ios] specifies the Platform for the test.
+
+2. parameter:     Emulator / device id [One of the devices listed when executing 'flutter devices'.   
+                  Use one of the entries from the second column.]
+
 3. parameter:     App id / bundle identifier
-4. parameter:     Test which should get executed [All files in the test_driver folder are usable]
 
+4. parameter:     Test which should get executed [All files in the test_driver folder are usable] 
 ```
-
-This will start only the **login_test.dart** 
-* For **full integration** test run: 
-
+**Example:**  
+**To just lunch login_test.dart run:**  
 ```
- /test.runIntegrationTests.sh android emulator-5554 com.openxchange.oxcoi.dev 
+/test.runSingleIntegrationTest.sh android emulator-5554 com.openxchange.oxcoi.dev login_test.dart 
+ ``` 
+**To lunch all tests in test_driver folder run:**    
+``` 
+/test.runIntegrationTests.sh android emulator-5554 com.openxchange.oxcoi.dev
 ```
 This will run one by one all integration tests, which are in the /tools directory. A log file is also available in /test_driver/logs 
  
