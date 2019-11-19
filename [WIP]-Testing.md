@@ -66,10 +66,8 @@ import 'dart:io';
 
 // **Import Flutter API.**
 ```
-
 import 'package:flutter_driver/flutter_driver.dart';
 import 'package:test/test.dart';
-
 ```
 **// Set adb path.**
 
