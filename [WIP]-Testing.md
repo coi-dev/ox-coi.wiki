@@ -138,7 +138,38 @@ SerializableFinder userSettingsUsernameLabelFinder = find.byValueKey(keyUserSett
 SerializableFinder userProfileUserNameTextFinder = find.text(testUserNameUserProfile);
 ```
 
-**4. Test the scenario you want.**   
+**4. Test the scenario you want.** 
+
+It is important to note that more Thant one test can be write in one test file.
+But every test, which are going to be done have to be write in follow template:
+```
+  
+test('Test create profile integration tests.', () async {
+        // writ your test here.
+});
+ 
+```
+ In case of multiple tests in one file the below template must be use:
+
+```
+  group('Group more than one test together.', () {
+
+test('Test1.', () async {
+        // writ your test here.
+});
+
+test('Test2.', () async {
+        // writ your test here.
+});
+
+test('Test3.', () async {
+        // writ your test here.
+});
+ 
+...
+});
+
+```  
 ```
       test('Test create profile integration tests.', () async {
       await getAuthentication(
@@ -175,9 +206,10 @@ SerializableFinder userProfileUserNameTextFinder = find.text(testUserNameUserPro
       await navigateTo(setup.driver, chat);
     });
 ``` 
- 
 
- 
+
+
+
 
   
 
