@@ -119,14 +119,14 @@ applesimutils --byId {deviceId} --bundle {appId} --setPermissions "camera=YES, c
 **3. Create SerializableFinders to locate specific widgets.**  
  
 Flutter_driver uses SerializableFinders to get access to widget.
-Using key to find widgets is one of the best way to test particular widget from the UI, but the key have to be define before in the widget. Defining key could see like follow. 
+Using key to find widgets is one of the best way to test particular widget from the UI, but the key have to be define before in the widget. Defining key see like follow. 
 
 ```  
 key: Key(keyProviderSignInEmailTextField)
 key: Key(keySearchReturnIconButton)
 key: Key(keyUserSettingsUserSettingsUsernameLabel)
  ```   
-The use could be see like:
+The use see like:
 
 ```
 
