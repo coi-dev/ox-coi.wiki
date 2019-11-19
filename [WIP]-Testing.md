@@ -52,7 +52,7 @@ To prepare operating System to build and start ox-coi app let see [here](https:/
 This will run one by one all integration tests, which are in the /tools directory. A log file is also available in /test_driver/logs 
  
 # How to write integration tests with flutter_driver ?
-In all cases test writing and Running consists of 5 steps, but the first way to do is to import the [flutter_driver dependencies](https://github.com/open-xchange/ox-coi/blob/develop/pubspec.yaml), 
+In all cases test writing and Running consists of 5 steps, but the first way to do is to import the [flutter_driver dependencies](https://github.com/open-xchange/ox-coi/blob/develop/pubspec.yaml) 
  
     1 - Create the instrumented app    
     2 - Install setup (like: Grant all permissions, define and connect driver, etc.)    
