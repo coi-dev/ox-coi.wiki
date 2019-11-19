@@ -116,7 +116,26 @@ Specially for IOS the below permissions will be grant in  the shell script using
 applesimutils --byId {deviceId} --bundle {appId} --setPermissions "camera=YES, contacts=YES, calendar=YES, photos=YES, speech=YES, microphone=YES, medialibrary=YES, notifications=YES, faceid=YES, homekit=YES, location=always, reminders=unset, motion=YES"
 ```
 
-**3. Create SerializableFinders to locate specific widgets.**    
+**3. Create SerializableFinders to locate specific widgets.**  
+ 
+Flutter_driver uses SerializableFinders to get access to widget.
+Using key to find widgets is one of the best way to test particular widget from the UI, but the key have to be define before in the widget. Defining key could see like follow. 
+
+```  
+key: Key(keyProviderSignInEmailTextField)
+key: Key(keySearchReturnIconButton)
+key: Key(keyUserSettingsUserSettingsUsernameLabel)
+ ```   
+The use could be see like:
+
+```
+
+SerializableFinder providerEmailFinder = find.byValueKey(keyProviderSignInEmailTextField);
+SerializableFinder searchReturnIconButton = find.byValueKey(keySearchReturnIconButton);
+SerializableFinder settingsUserSettingsUsernameLabelFinder = find.byValueKey(keyUserSettingsUserSettingsUsernameLabel);
+
+```
+
 **4. Test the important scenario.**    
 **5. The connected flutter_driver proceed the test.** 
  
