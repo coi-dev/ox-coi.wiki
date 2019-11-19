@@ -8,7 +8,9 @@ Big thank for your reading and your contribution. Feel free to suggest something
 
 All app testing is based on two packages and one file: ox-coi/test_driver and ox-coi/tools and keyMapping.
 * [Test_driver](https://github.com/open-xchange/ox-coi/tree/develop/test_driver) contains **logs**, **setup** folder, and **all integration tests**. Setup folder contains needed files for before during and after running the tests. Very important for this project is that only test_files and other folder have to be find in test_driver, then automate shell script considers that configuration. Other folder like setup can contain every type of file.
+
 * [Tools](https://github.com/open-xchange/ox-coi/tree/develop/tools) contains other scripts, but only the shell scripts for single and complete integration tests are important to run the tests. This is the way to automate all single tests. The using IDE here is Android Studio and the programing language is Dart.
+
 * [keyMapping.dart](https://github.com/open-xchange/ox-coi/blob/develop/lib/src/utils/keyMapping.dart) contains keys which the driver need to find UI elements.
 
 # How to run the test ?
