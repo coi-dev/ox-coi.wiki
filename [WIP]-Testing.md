@@ -24,6 +24,13 @@ To prepare operating System to build and start ox-coi app let see [here](https:/
 
 ``` 
 /test.runSingleIntegrationTest.sh android emulator-5554 com.openxchange.oxcoi.dev login_test.dart 
+
+1. parameter:     Target [android, ios]
+2. parameter:     Emulator / device id [One of the devices listed when executing 'flutter devices'. Use one of the      
+                  entries from the second column.]
+3. parameter:     App id / bundle identifier
+4. parameter:     Test which should get executed [All files in the test_driver folder are usable]
+
 ```
 
 This will start only the **login_test.dart** 
