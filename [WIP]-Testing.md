@@ -47,7 +47,7 @@ In all cases test writing and Running consists of 5 steps, but the first way to 
     4 - Test the scenario you want      
     5 - Disconnect the flutter_driver  
 
-**1. Create the instrumented app ** 
+**1. Create the instrumented app** 
 
 The [instrumented app](https://github.com/open-xchange/ox-coi/blob/develop/test_driver/setup/app.dart) has two principal tasks, which are: **To enable flutter driver extensions** and **run the app** where we want to test UI. Run the below command from the root of the project 
   * will **build** the --target app.dart for the given device 
