@@ -23,18 +23,14 @@ To prepare your operating System to build and start ox-coi app let see [here](ht
 * For **single integration** test run: 
 
 ``` 
-
 /test.runSingleIntegrationTest.sh android emulator-5554 com.openxchange.oxcoi.dev login_test.dart 
-
 ```
 
 This will start only the **login_test.dart** 
 * For **full integration** test run: 
 
 ```
-
  /test.runIntegrationTests.sh android emulator-5554 com.openxchange.oxcoi.dev 
-
 ```
 This will run one by one all integration tests, which are in the /tools directory. A log file is also available in /test_driver/logs 
  
@@ -42,7 +38,7 @@ This will run one by one all integration tests, which are in the /tools director
 In all cases test writing and Running consists of 5 steps, but the first way to do is to import the [flutter_driver dependencies](https://github.com/open-xchange/ox-coi/blob/develop/pubspec.yaml), 
  
     1 - Create the instrumented app    
-    2 - Install setup (like: Grant all permissions, etc.)    
+    2 - Install setup (like: Grant all permissions, define and connect driver, etc.)    
     3 - Create SerializableFinders to locate specific widgets
     4 - Test the scenario you want      
     5 - Disconnect the flutter_driver  
