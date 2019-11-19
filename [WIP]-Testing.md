@@ -48,6 +48,7 @@ In all cases test writing and Running consists of 5 steps, but the first way to 
     5 - Disconnect the flutter_driver  
 
 **1. Create the instrumented app ** 
+
 The [instrumented app](https://github.com/open-xchange/ox-coi/blob/develop/test_driver/setup/app.dart) has two principal tasks, which are: **To enable flutter driver extensions** and **run the app** where we want to test UI. Run the below command from the root of the project 
   * will **build** the --target app.dart for the given device 
   * **installs** it on the emulator or simulator   
@@ -57,7 +58,8 @@ The [instrumented app](https://github.com/open-xchange/ox-coi/blob/develop/test_
 flutter drive -d ${deviceId} --target=test_driver/setup/app.dart --driver=${test_file.dart} 
 ```
 
-**2.  Install Setup**  
+**2.  Install Setup**
+  
 **Grant all permissions** to get access to all devices you need to test: like microphone, calendar, camera, etc, while the flutter_driver has only access to the app and not to the device.                There is a **fundamental difference** between adb and applesimutils. While adb does **not require a restart** of the device when installing permissions on Android Emulator, the device **must be restarted** after installing Permission with appsimultil on the IOS Simulator. And when restarting the Device, flutter_driver loses connection to the app. Then once the test is launches and the permissions are installed, then flutter_driver can connect itself with the app, and has the task to check the UI element and functionalities using [SerializableFinders](https://api.flutter.dev/flutter/flutter_driver/CommonFinders-class.html). This is why the permission of IOS Simulator is done in the shell script, each time before the installation of the app and start of the test. The app is uninstalled at the end of every test from the IOS device. 
 
 // **Import dart input and output library.** 
@@ -122,21 +124,74 @@ Flutter_driver uses SerializableFinders to get access to widget.
 Using key to find widgets is one of the best way to test particular widget from the UI, but the key have to be define before in the widget. Defining key see like follow. 
 
 ```  
-key: Key(keyProviderSignInEmailTextField)
-key: Key(keySearchReturnIconButton)
 key: Key(keyUserSettingsUserSettingsUsernameLabel)
+key: Key(testUserNameUserProfile)
  ```   
 The use see like:
 
 ```
 
-SerializableFinder providerEmailFinder = find.byValueKey(keyProviderSignInEmailTextField);
-SerializableFinder searchReturnIconButton = find.byValueKey(keySearchReturnIconButton);
-SerializableFinder settingsUserSettingsUsernameLabelFinder = find.byValueKey(keyUserSettingsUserSettingsUsernameLabel);
+SerializableFinder userSettingsUsernameLabelFinder = find.byValueKey(keyUserSettingsUserSettingsUsernameLabel);
+SerializableFinder userProfileUserNameTextFinder = find.text(testUserNameUserProfile);
 
 ```
 
-**4. Test the important scenario.**    
+**4. Test the important scenario.**   
+```
+import 'package:flutter_driver/flutter_driver.dart';
+import 'package:ox_coi/src/utils/keyMapping.dart';
+import 'package:test/test.dart';
+import 'package:test_api/src/backend/invoker.dart';
+
+import 'setup/global_consts.dart';
+import 'setup/helper_methods.dart';
+import 'setup/main_test_setup.dart';
+
+void main() {
+  group('Ox coi test.', () {
+    // Setup for the test.
+    Setup setup = new Setup(driver);
+    setup.main(timeout);
+
+    SerializableFinder userSettingsUsernameLabelFinder = find.byValueKey(keyUserSettingsUserSettingsUsernameLabel);
+    SerializableFinder userProfileUserNameTextFinder = find.text(testUserNameUserProfile);
+
+    test('Test create profile integration tests.', () async {
+      await getAuthentication(
+        setup.driver,
+        signInFinder,
+        coiDebugProviderFinder,
+        providerEmailFinder,
+        realEmail,
+        providerPasswordFinder,
+        realPassword,
+      );
+
+      await catchScreenshot(setup.driver, 'screenshots/signInDone.png');
+      await setup.driver.waitFor(chatWelcomeFinder);
+      await setup.driver.tap(profileFinder);
+      await setup.driver.waitFor(userProfileEmailTextFinder);
+      await setup.driver.waitFor(userProfileStatusTextFinder);
+      print("Check E-Mail and status ok.");
+      print('\nGet Profile');
+      await setup.driver.tap(userProfileEditRaisedButtonFinder);
+      Invoker.current.heartbeat();
+      print('\nGet user Edit user settings to edit username.');
+      await setup.driver.tap(userSettingsUsernameLabelFinder);
+      await setup.driver.enterText(testUserNameUserProfile);
+      print('\nGet Profile after changes saved and check changes.');
+      await setup.driver.tap(userSettingsCheckIconButtonFinder);
+      await setup.driver.waitFor(userProfileUserNameTextFinder);
+      await setup.driver.waitFor(userProfileEmailTextFinder);
+      await setup.driver.waitFor(userProfileStatusTextFinder);
+      print("\nUser name, status, email after edited profile is ok.");
+      Invoker.current.heartbeat();
+      await catchScreenshot(setup.driver, 'screenshots/UserChangeProfile.png');
+      await navigateTo(setup.driver, chat);
+    });
+  });
+}
+``` 
 **5. The connected flutter_driver proceed the test.** 
  
 
