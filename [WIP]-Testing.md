@@ -1,24 +1,24 @@
 # General information
 
-In this part we are presented UI tests for ox-coi app, they base on flutter_drive from Flutter. Flutter_driver library provides API to test Flutter applications that run on real devices and emulators. 
-If you don't now something about flutter_drive, don't worry ! You can learn more about it [here](https://flutter.dev/docs/cookbook/testing/integration/introduction).
-Big thank for your reading and your contribution. Feel free to suggest something.
+In this part we are presented UI tests for ox-coi app, they are base on flutter_drive from Flutter. Flutter_driver library provides API to test Flutter applications that run on real devices and emulators. 
+If you don't have an idea flutter_drive, don't worry ! You can learn more about it [here](https://flutter.dev/docs/cookbook/testing/integration/introduction).
+A big thank for your contribution and for reading. Feel free to make your suggestions.
 
 # Where to find tests ?
 
-All app testing is based on two packages and one file: ox-coi/test_driver and ox-coi/tools and keyMapping.
-* [Test_driver](https://github.com/open-xchange/ox-coi/tree/develop/test_driver) contains **logs**, **setup** folder, and **all integration tests**. Setup folder contains needed files for before during and after running the tests. Very important for this project is that only test_files and other folder have to be find in test_driver, then automate shell script considers that configuration. Other folder like setup can contain every type of file.
+All Apps testing are based on two packages and one file: ox-coi/test_driver, ox-coi/tools and keyMapping.
+* [Test_driver](https://github.com/open-xchange/ox-coi/tree/develop/test_driver) contains **logs**, a **setup** folder, and **all integration tests**. The setup folder contains needed files for, before, during, and after, running the tests. A very important aspect of this project is that only test_files and other folders have to be found in test_driver, only then can shell script automatically consider that configuration. Other folders like setup can contain any type of file.
 
 * [Tools](https://github.com/open-xchange/ox-coi/tree/develop/tools) contains other scripts, but only the shell scripts for single and complete integration tests are important to run the tests. This is the way to automate all single tests. The using IDE here is Android Studio and the programing language is Dart.
 
-* [keyMapping.dart](https://github.com/open-xchange/ox-coi/blob/develop/lib/src/utils/keyMapping.dart) contains keys which the driver need to find UI elements.
+* [keyMapping.dart](https://github.com/open-xchange/ox-coi/blob/develop/lib/src/utils/keyMapping.dart) contains keys which the driver needs to find UI elements.
 
 # How to run the test ?
 The way to run tests for ox-coi are the same for all operating systems, where the project is already configured.
-To prepare operating System to build and start ox-coi app let see [here](https://github.com/open-xchange/ox-coi/wiki). Generally a really good guide line how to run integration tests with flutter driver can be find of the [flutter official homepage](https://flutter.dev/docs/cookbook/testing/integration/introduction)   
+To prepare operating Systems to build and start ox-coi app let's see [here](https://github.com/open-xchange/ox-coi/wiki). Generally a very good guide line on how to run integration tests with flutter driver can be found on the [flutter official homepage](https://flutter.dev/docs/cookbook/testing/integration/introduction)   
 
 * **Prerequisite**:
-  * **install** Android Debug Bridge([adb](https://wiki.ubuntuusers.de/adb/)) only if you want to run test for Android Platform and [applesimutils](https://github.com/wix/AppleSimulatorUtils) just for IOS Platform: both will be use to grant permission on android emulator, or on iOS simulator respectively, before flutter_driver driving the tests. Adb is also include in Android SDK Platform-Tools, so it didn't need to be install more, if Android SDK is up to date, but applesimutils have to be installed extra on IOS device.
+  * **install** Android Debug Bridge([adb](https://wiki.ubuntuusers.de/adb/)) only if you want to run test for Android Platform and [applesimutils](https://github.com/wix/AppleSimulatorUtils) just for IOS Platform: both will be used to grant permission on android emulator, or on iOS simulator respectively, before flutter_driver drives the tests. Adb is also included in Android SDK Platform-Tools, so it doesn't need to be installed anymore, if Android SDK is up to date. Contrary to adb applesimutils has to be additionally installed on IOS device.
 
 * **Open terminal** and move to the tools directory in the project and run the needed tests. 
 
@@ -49,10 +49,10 @@ To prepare operating System to build and start ox-coi app let see [here](https:/
 ``` 
 /test.runIntegrationTests.sh android emulator-5554 com.openxchange.oxcoi.dev
 ```
-This will run one by one all integration tests, which are in the /tools directory. A log file is also available in /test_driver/logs 
+This will run all integration tests one by one, which are in the /tools directory. A log file is also available in /test_driver/logs 
  
 # How to write integration tests with flutter_driver ?
-In all cases test writing and Running consists of 5 steps, but the first way to do is to import the [flutter_driver dependencies](https://github.com/open-xchange/ox-coi/blob/develop/pubspec.yaml) 
+In all cases test writing and Running consists of 5 steps, but the first step to take is to import the [flutter_driver dependencies](https://github.com/open-xchange/ox-coi/blob/develop/pubspec.yaml) 
  
     1 - Create the instrumented app    
     2 - Install setup (like: Grant all permissions, define and connect driver, etc.)    
@@ -62,11 +62,11 @@ In all cases test writing and Running consists of 5 steps, but the first way to 
 
 **1. Create the instrumented app** 
 
-The [instrumented app](https://github.com/open-xchange/ox-coi/blob/develop/test_driver/setup/app.dart) has two principal tasks, which are: **To enable flutter driver extensions** and **run the app** where we want to test UI. Run the below command from the root of the project 
+The [instrumented app](https://github.com/open-xchange/ox-coi/blob/develop/test_driver/setup/app.dart) has two principal tasks, which are: **To enable flutter driver extensions** and **run the app** where we want to test UI. Running the command  below from the root of the project 
   * will **build** the --target app.dart for the given device 
   * **installs** it on the emulator or simulator   
   * **starts** the app
-  * and **runs** the test_files.dart
+  * and **run** the test_files.dart
 ```
 flutter drive -d ${deviceId} --target=test_driver/setup/app.dart --driver=${test_file.dart} 
 ```
@@ -74,7 +74,7 @@ flutter drive -d ${deviceId} --target=test_driver/setup/app.dart --driver=${test
 **2.  Install Setup**
   
 **Grant all permissions** to get access to all devices you need to test: like microphone, calendar, camera, etc, while the flutter_driver has only access to the app and not to the device.                   
-There is a **fundamental difference** between adb and applesimutils. While adb does **not require a restart** of the device when installing permissions on Android Emulator, the device **must be restarted** after installing Permission with appsimultil on the IOS Simulator. And when restarting the Device, flutter_driver loses connection to the app. Then once the test is launches and the permissions are installed, then flutter_driver can connect itself with the app, and has the task to check the UI element and functionalities using [SerializableFinders](https://api.flutter.dev/flutter/flutter_driver/CommonFinders-class.html). This is why the permission of IOS Simulator is done in the shell script, each time before the installation of the app and start of the test. The app is uninstalled at the end of every test from the IOS device. 
+There is a **fundamental difference** between adb and applesimutils. While adb does **not require a restart** of the device when installing permissions on Android Emulator, the device **must be restarted** after installing Permission with appsimultil on the IOS Simulator. And when restarting the Device, flutter_driver loses connection to the app. Then once the test is launched and the permissions are installed, then flutter_driver can connect itself with the app, and has the task to check the UI elements and functionalities using [SerializableFinders](https://api.flutter.dev/flutter/flutter_driver/CommonFinders-class.html). This is the reason why IOS Simulator's permission  is granted in the shell script, each time before the installation of the app and start of the test. The app is uninstalled at the end of every test from the IOS device. 
 
 // **Import dart input and output library.** 
 ```
@@ -122,9 +122,9 @@ const permissionReadStorage = 'android.permission.READ_EXTERNAL_STORAGE';
       }
     });
 ```
-The complete code could be see in the [main_test_setup.dart](https://github.com/open-xchange/ox-coi/blob/develop/test_driver/setup/main_test_setup.dart)
+The complete code could be seen in the [main_test_setup.dart](https://github.com/open-xchange/ox-coi/blob/develop/test_driver/setup/main_test_setup.dart)
 
-Specially for IOS the below permissions will be grant in  the shell script using [applesimutils](https://github.com/wix/AppleSimulatorUtils).
+Specially for IOS the permissions below will be granted in the shell script using [applesimutils](https://github.com/wix/AppleSimulatorUtils).
 
 ```
 applesimutils --byId {deviceId} --bundle {appId} --setPermissions "camera=YES, contacts=YES, calendar=YES, photos=YES, speech=YES, microphone=YES, medialibrary=YES, notifications=YES, faceid=YES, homekit=YES, location=always, reminders=unset, motion=YES"
@@ -133,13 +133,13 @@ applesimutils --byId {deviceId} --bundle {appId} --setPermissions "camera=YES, c
 **3. Create SerializableFinders to locate specific widgets.**  
  
 Flutter_driver uses SerializableFinders to get access to widget.
-Using key to find widgets is one of the best way to test particular widget from the UI, but the key have to be define before in the widget. Defining key see like follow. 
+Using key to find widgets is one of the best ways to test particular widget from the UI, but the key has to be define before in the widget. Defining key which looks as follows. 
 
 ```  
 key: Key(keyUserSettingsUserSettingsUsernameLabel)
 key: Key(testUserNameUserProfile)
  ```   
-The use see like:
+The use looks like:
 
 ```
 SerializableFinder userSettingsUsernameLabelFinder = find.byValueKey(keyUserSettingsUserSettingsUsernameLabel);
@@ -148,8 +148,8 @@ SerializableFinder userProfileUserNameTextFinder = find.text(testUserNameUserPro
 
 **4. Test the scenario you want.** 
 
-It is important to note that more Thant one test can be write in one test file.
-But every test, which are going to be done have to be write in follow template:
+It is important to note that more than one test can be written in one test file.
+But every test, which is going to be done has to be written in the following template:
 ```
   
 test('Test create profile integration tests.', () async {
@@ -157,7 +157,7 @@ test('Test create profile integration tests.', () async {
 });
  
 ```
- In case of multiple tests in one file the below template must be use:
+ In case of multiple tests in one file, the template below must be used:
 
 ```
   group('Group more than one test together.', () {
