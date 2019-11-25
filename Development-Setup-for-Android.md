@@ -123,7 +123,7 @@ Build for both:
 ```
 
 
-This will take some time the first time, since everything is built for all 4 supported target platforms (32bit and 64bit for each ARM and Intel).
+This will take some time the first time, since everything is built for 1-5 supported target platforms (Android 32bit and 64bit for each ARM and Intel and one universal package for iOS).
 
 In the mean time, open the `$GIT/ox-coi` project in Android Studio. If it's the first time, several notifications will pop up:
 
