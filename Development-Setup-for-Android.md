@@ -10,7 +10,7 @@ The main prerequisites are:
 * A C development toolchain to compile some native dependencies (see [plugin wiki](https://github.com/open-xchange/flutter-deltachat-core/wiki/How-To-build-libdeltachat.a-(Delta-Chat-Core))),
 * A Rust development toolchain to compile DeltaChat Core (see [plugin wiki](https://github.com/open-xchange/flutter-deltachat-core/wiki/How-To-build-libdeltachat.a-(Delta-Chat-Core))),
 * Android Studio with Flutter support to compile the app,
-* A hypervisor to accelerate the emulation of Android devices.
+* A hypervisor to accelerate the emulation of Android devices or a connected physical device.
 
 ## Debian Linux
 
@@ -141,9 +141,9 @@ _Run_ &rarr; _Edit Configurations…_ and in the configuration for `main.dart` f
 Before launching the app, several checks are useful to avoid most frequent errors:
 
 * Check that the Rust build finished without errors.
-* Ensure that the virtual Android device is running
+* Ensure that the virtual Android device is running or a physical device is connected
 * Select the Android device in the _Flutter Device Selection_ drop-down in the toolbar.
 
-Finally, you can launch the app by selecting either the green _Run_  or the _Debug_ button in the toolbar.
+Finally, you can launch the app by selecting either the green _Run_ or the _Debug_ button in the toolbar.
 
-On repeated runs, the `ndk-make.sh` step is only necessary whenever any local Rust code was modified. The Flutter parts are built automatically before the updated app is launched.
+On repeated runs, the `build-dcc.sh` step is only necessary whenever any local Rust code was modified. The Flutter parts are built automatically before the updated app is launched.
