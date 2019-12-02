@@ -14,7 +14,7 @@ All App testings are based on two packages and one file: ox-coi/test_driver, ox-
 * [keyMapping.dart](https://github.com/open-xchange/ox-coi/blob/develop/lib/src/utils/keyMapping.dart) contains keys which the driver needs to find UI elements.
 
 # How to run the test ?
-The way to run tests for ox-coi are the same for all operating systems, where the project is already configured.
+The way to run the tests for ox-coi are the same for all operating systems, where the project is already configured.
 To prepare operating systems to build and start ox-coi app let's see [here](https://github.com/open-xchange/ox-coi/wiki). Generally a very good guide line on how to run integration tests with flutter driver can be found on the [flutter official homepage](https://flutter.dev/docs/cookbook/testing/integration/introduction)   
 
 * **Prerequisite**:
