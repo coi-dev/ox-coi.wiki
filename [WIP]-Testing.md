@@ -1,12 +1,12 @@
 # General information
 
-In this part we are presented UI tests for ox-coi app, they are base on flutter_drive from Flutter. Flutter_driver library provides API to test Flutter applications that run on real devices and emulators. 
+In this part we are presented UI tests for ox-coi app, they based on flutter_drive from Flutter. The flutter_driver library provides API to test flutter applications that run on real devices and emulators. 
 If you don't have an idea flutter_drive, don't worry ! You can learn more about it [here](https://flutter.dev/docs/cookbook/testing/integration/introduction).
 A big thank for your contribution and for reading. Feel free to make your suggestions.
 
 # Where to find tests ?
 
-All Apps testing are based on two packages and one file: ox-coi/test_driver, ox-coi/tools and keyMapping.
+All App testings are based on two packages and one file: ox-coi/test_driver, ox-coi/tools and keyMapping.
 * [Test_driver](https://github.com/open-xchange/ox-coi/tree/develop/test_driver) contains **logs**, a **setup** folder, and **all integration tests**. The setup folder contains needed files for, before, during, and after, running the tests. A very important aspect of this project is that only test_files and other folders have to be found in test_driver, only then can shell script automatically consider that configuration. Other folders like setup can contain any type of file.
 
 * [Tools](https://github.com/open-xchange/ox-coi/tree/develop/tools) contains other scripts, but only the shell scripts for single and complete integration tests are important to run the tests. This is the way to automate all single tests. The using IDE here is Android Studio and the programing language is Dart.
@@ -15,7 +15,7 @@ All Apps testing are based on two packages and one file: ox-coi/test_driver, ox-
 
 # How to run the test ?
 The way to run tests for ox-coi are the same for all operating systems, where the project is already configured.
-To prepare operating Systems to build and start ox-coi app let's see [here](https://github.com/open-xchange/ox-coi/wiki). Generally a very good guide line on how to run integration tests with flutter driver can be found on the [flutter official homepage](https://flutter.dev/docs/cookbook/testing/integration/introduction)   
+To prepare operating systems to build and start ox-coi app let's see [here](https://github.com/open-xchange/ox-coi/wiki). Generally a very good guide line on how to run integration tests with flutter driver can be found on the [flutter official homepage](https://flutter.dev/docs/cookbook/testing/integration/introduction)   
 
 * **Prerequisite**:
   * **install** Android Debug Bridge([adb](https://wiki.ubuntuusers.de/adb/)) only if you want to run test for Android Platform and [applesimutils](https://github.com/wix/AppleSimulatorUtils) just for IOS Platform: both will be used to grant permission on android emulator, or on iOS simulator respectively, before flutter_driver drives the tests. Adb is also included in Android SDK Platform-Tools, so it doesn't need to be installed anymore, if Android SDK is up to date. Contrary to adb applesimutils has to be additionally installed on IOS device.
