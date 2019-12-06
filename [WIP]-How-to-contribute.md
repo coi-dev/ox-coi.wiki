@@ -49,12 +49,12 @@ Please use the following naming scheme for branches:
 
 * develop - Branch for continuous development (no direct pushes allowed)
 * master- Stable branch for releases (no direct pushes allowed)
-* issue-###_xxYyZz - Feature branches (### = issue number, xxYyZz = short camel case description of the issue)
-  * For example: `issue-256_addedLoginTests`
-* app-issue-###_xxYyZz - Feature branches in the plugin repository, which are only created because of an issue in the app (if no issue for the plugin exist, ### = issue number in the app repository, xxYyZz = short camel case description of the issue)
-  * For example: `app-issue-256_addedLoginTests`
-* plugin-issue-###_xxYyZz - Feature branches in the app repository, which are only created because on an issue in the plugin (if no issue for the app exists, ### = issue number in the plugin repository, xxYyZz = short camel case description of the issue)
-  * For example: `plugin-issue-256_addedLoginTests`
+* ###_xxYyZz - Feature branches (### = issue number, xxYyZz = short camel case description of the issue)
+  * For example: `256_addedLoginTests`
+* app-###_xxYyZz - Feature branches in the plugin repository, which are only created because of an issue in the app (if no issue for the plugin exist, ### = issue number in the app repository, xxYyZz = short camel case description of the issue)
+  * For example: `app-256_addedLoginTests`
+* plugin-###_xxYyZz - Feature branches in the app repository, which are only created because on an issue in the plugin (if no issue for the app exists, ### = issue number in the plugin repository, xxYyZz = short camel case description of the issue)
+  * For example: `plugin-256_addedLoginTests`
 
 _Open Xchange employees please be aware of this special case:_
 * OT-###_xxYyZz - Feature branches with no issue in the GitHub repository, but only a JIRA issue number (### = issue number in JIRA)
