@@ -66,11 +66,13 @@ Please use one of the following prefixes for commit messages:
 
 * Xx Yy Zz #123 - For ticket implementation (123 = GitHub ticket number)
   * For example: `Added login tests #256`
+* Xx Yy Zz PROJECT/123 - For ticket implementation, if the ticket exists in a different GitHub repository / proejct (PROJECT = name of the other GitHub repository, 123 = GitHub ticket number)
+  * For example: `Added login tests flutter-deltachat-core/256`
 * If no ticket exists (shouldn't be the case normally)
-* CLEANUP - For smaller ad hoc adjustments
-* BUILD - For build related issues
-* HOTFIX - For important bug fixes
-* DOCU - For documentation fixes
+  * CLEANUP - For smaller ad hoc adjustments
+  * BUILD - For build related issues
+  * HOTFIX - For important bug fixes
+  * DOCU - For documentation fixes
 
 If a commit handles multiple tickets please add a reference to all tickets.
 
