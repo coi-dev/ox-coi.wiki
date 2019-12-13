@@ -109,6 +109,14 @@ setUpAll(() async {
 }
 ```
 
+
+### Platform specific steps (iOS)
+
+As the iOS permission handling is done via the shell scripts ([test.runIntegrationTests.sh](https://github.com/open-xchange/ox-coi/blob/develop/tools/test.runIntegrationTests.sh) and [test.runSingleIntegrationTest.sh](https://github.com/open-xchange/ox-coi/blob/develop/tools/test.runSingleIntegrationTest.sh)) no further iOS specific steps are required. The shell scripts will perform the following action:
+```
+applesimutils --byId {deviceId} --bundle {appId} --setPermissions "camera=YES, contacts=YES, calendar=YES, photos=YES, speech=YES, microphone=YES, medialibrary=YES, notifications=YES, faceid=YES, homekit=YES, location=always, reminders=unset, motion=YES"
+```
+
 ### Flutter driver
 
 Define the flutter_driver and connect to it.
@@ -128,24 +136,20 @@ tearDownAll(() async {
 });
 ```
 
-The complete code could be seen in the [main_test_setup.dart](https://github.com/open-xchange/ox-coi/blob/develop/test_driver/setup/main_test_setup.dart)
+The complete code is available here: [main_test_setup.dart](https://github.com/open-xchange/ox-coi/blob/develop/test_driver/setup/main_test_setup.dart)
 
-Specially for IOS the permissions below will be granted in the shell script using [applesimutils](https://github.com/wix/AppleSimulatorUtils).
-
-```
-applesimutils --byId {deviceId} --bundle {appId} --setPermissions "camera=YES, contacts=YES, calendar=YES, photos=YES, speech=YES, microphone=YES, medialibrary=YES, notifications=YES, faceid=YES, homekit=YES, location=always, reminders=unset, motion=YES"
-```
-
-**3. Create SerializableFinders to locate specific widgets.**  
+## 3. Create SerializableFinders to locate specific widgets
  
-Flutter_driver uses SerializableFinders to get access to widget.
-Using key to find widgets is one of the best ways to test particular widget from the UI, but the key has to be define before in the widget. Defining key which looks as follows. 
+Flutter_driver uses SerializableFinders to get access to widgets. Using keys to find widgets is one of the best ways to test particular widgets from the UI. The keys have to be defined and set in production code. It's important that [keys are pretty important for the Flutter framework](https://api.flutter.dev/flutter/foundation/Key-class.html) during run time, as Flutter uses keys e.g. to determine if widgets can be reused. Keep this in mind and never replace production keys (e.g. automatically created and defined during run time with an ID or index).
+
+### Defining keys
 
 ```  
 key: Key(keyUserSettingsUserSettingsUsernameLabel)
 key: Key(testUserNameUserProfile)
  ```   
-The use looks like:
+
+### Using keys
 
 ```
 SerializableFinder userSettingsUsernameLabelFinder = find.byValueKey(keyUserSettingsUserSettingsUsernameLabel);
