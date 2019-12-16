@@ -156,80 +156,30 @@ SerializableFinder userSettingsUsernameLabelFinder = find.byValueKey(keyUserSett
 SerializableFinder userProfileUserNameTextFinder = find.text(testUserNameUserProfile);
 ```
 
-**4. Test the scenario you want.** 
+## 4. Test the scenario you want.
 
-It is important to note that more than one test can be written in one test file.
-But every test, which is going to be done has to be written in the following template:
+One test file can contain multiple groups of tests, with multiple tests per group.
+
+### Single test template
 ```
-  
-test('Test create profile integration tests.', () async {
-        // writ your test here.
+test('Test create profile integration tests', () async {
+  // write your test here.
 });
- 
 ```
- In case of multiple tests in one file, the template below must be used:
 
+### Group with multiple tests template
 ```
-  group('Group more than one test together.', () {
-
-test('Test1.', () async {
-        // writ your test here.
+group('Group more than one test together', () {
+  test('Test1', () async {
+    // write your test here.
+  });
+  test('Test2', () async {
+    // write your test here.
+  });
+  test('Test3', () async {
+    // write your test here.
+  });
 });
-
-test('Test2.', () async {
-        // writ your test here.
-});
-
-test('Test3.', () async {
-        // writ your test here.
-});
- 
-...
-});
-
 ```  
-```
-      test('Test create profile integration tests.', () async {
-      await getAuthentication(
-        setup.driver,
-        signInFinder,
-        coiDebugProviderFinder,
-        providerEmailFinder,
-        realEmail,
-        providerPasswordFinder,
-        realPassword,
-      );
-      await catchScreenshot(setup.driver, 'screenshots/signInDone.png');
-      await setup.driver.waitFor(chatWelcomeFinder);
-      await setup.driver.tap(profileFinder);
-      await setup.driver.waitFor(userProfileEmailTextFinder);
-      await setup.driver.waitFor(userProfileStatusTextFinder);
-      print("Check E-Mail and status ok.");
-      print('\nGet Profile');
-      await setup.driver.tap(userProfileEditRaisedButtonFinder);
-      Invoker.current.heartbeat();
-      print('\nGet user Edit user settings to edit username.');
 
-      await setup.driver.tap(userSettingsUsernameLabelFinder);
-
-      await setup.driver.enterText(testUserNameUserProfile);
-      print('\nGet Profile after changes saved and check changes.');
-      await setup.driver.tap(userSettingsCheckIconButtonFinder);
-      await setup.driver.waitFor(userProfileUserNameTextFinder);
-      await setup.driver.waitFor(userProfileEmailTextFinder);
-      await setup.driver.waitFor(userProfileStatusTextFinder);
-      print("\nUser name, status, email after edited profile is ok.");
-      Invoker.current.heartbeat();
-      await catchScreenshot(setup.driver, 'screenshots/UserChangeProfile.png');
-      await navigateTo(setup.driver, chat);
-    });
-``` 
-
-
-
-
-
-  
-
-
- 
+For real world examples please see the [test_driver folder](https://github.com/open-xchange/ox-coi/tree/develop/test_driver). 
