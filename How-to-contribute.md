@@ -23,8 +23,8 @@ To contribute perform the following steps:
 * Fork the repository (skip this step if you are an employee of Open-Xchange)
 * Clone the repository
 * Implement your changes on a feature branch
+  * Rebase your commit onto the latest develop and check if everything is still working as expected
   * Squash all commits into one or please state the reason for multiple commits
-  * Rebase your commit onto the latest develop
   * Double check the content you are pushing (remove auto generated files, debug code and similar stuff)
 * Create a pull request for the feature branch
   * Verify the PR contains the changes you intended to push and only those
