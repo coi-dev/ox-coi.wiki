@@ -21,10 +21,13 @@ Pull requests are the way to go to contribute to this project.
 To contribute perform the following steps:
 
 * Fork the repository (skip this step if you are an employee of Open-Xchange)
+* Clone the repository
 * Implement your changes on a feature branch
-  * Squash all commits into one commit
+  * Squash all commits into one or please state the reason for multiple commits
   * Rebase your commit onto the latest develop
+  * Double check the content you are pushing (remove auto generated files, debug code and similar stuff)
 * Create a pull request for the feature branch
+  * Verify the PR contains the changes you intended to push and only those
 * Add all required information, requested by the template
 * Assign a reviewer if it's know who should review a ticket, otherwise leave the field empty 
 * Verify all checks went green after creating the PR, otherwise please fix remaining problems
