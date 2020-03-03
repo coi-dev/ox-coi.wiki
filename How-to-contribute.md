@@ -3,6 +3,16 @@
 If you plan to contribute to the project, first a big thank you :1st_place_medal:.
 To be able to handle Pull requests (PRs) and other contributions, please adhere to the following rules and hints:
 
+# Table of Contents
+* [Issues](#issues)
+* [Pull requests](#pull-requests)
+  * [Create a pull request](#create-a-pull-request)
+  * [Review a pull request (PR)](#review-a-pull-request-PR)
+* [Git](#git)
+  * [Branch names](#branch-names)
+  * [Commit messages](#commit-messages)
+* [Examples](#examples)
+
 # Issues
 
 * Please perform a basic search if a similar issue already exists. If this is the case please add additional information to the already existing issue, instead of creating a new one
