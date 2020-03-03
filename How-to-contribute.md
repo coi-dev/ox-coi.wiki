@@ -9,7 +9,7 @@ To be able to handle Pull requests (PRs) and other contributions, please adhere 
 * Every issue should follow the given templates
 * Don't hesitate to create new issues, regardless if it is a feature or a bug
 * If technical implementation details are known at the time of issue creation those should be added
-* Code changes should not exceed the requested scope. If additional changes are planned those must be approved and noted down in the comments. So everyone can follow the development flow. 
+* Code changes should not exceed the requested scope. If additional changes are planned those must be approved and noted down in the comments. So everyone can follow the development flow 
 
 _Additional [internal steps and flows](https://confluence-public.open-xchange.com/display/COIPublic/Ticket+Flow) for Open Xchange employees._
 
@@ -31,6 +31,7 @@ To contribute perform the following steps:
 * Create a pull request for the feature branch
   * Verify the PR contains the changes you intended to push and only those
 * Add all required information, requested by the template
+  * A PR should not exceed the scope given by the issue
   * Add a description of important implementation steps, to allow the reviewer to understand the idea behind the changes
   * Add a description of additional changes, to allow the reviewer to differentiate between the actual implementation of the issue and e.g. additional clean ups 
 * Assign a reviewer if it's know who should review a ticket, otherwise leave the field empty 
