@@ -48,14 +48,13 @@ To contribute perform the following steps:
 ## Review a pull request (PR)
 
 * Check if all checks are green, if not request adjustments from the PR creator
-* Check if the PR contains only one commit or multiple commits with a valid description, why the commits shouldn't get squashed
 * Checkout the given branch 
 * Check the functionality
 * Review the code and add remarks if required
   * If changes are applied and the PR is updated, start the process from the beginning
-* As soon as functionality and code are ready use the _Rebase and merge_ (if more than one commit exists, but no valid description why, use the _Squash and merge_ button after consulting the PR creator) button to apply the changes
+* As soon as functionality and code are ready use the _Squash and merge_ button to apply the changes
 * Use the _Delete branch_ button to remove the feature branch after merging
-* Close related issues on GitHub and if existing in the internal bug tracker
+* Close related issues on GitHub and if existing in the internal bug tracker (the latter is only relevant for employees of Open-Xchange)
 
 # Git
 
