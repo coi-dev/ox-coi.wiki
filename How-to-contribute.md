@@ -36,14 +36,12 @@ To contribute perform the following steps:
 * Clone the repository
 * Implement your changes on a feature branch
   * A PR should not exceed the scope given by the issue
-  * Squash all commits into one or please state the reason for multiple commits
-  * Rebase your commit onto the latest develop and check if everything is still working as expected
-  * Double check the content you are pushing (remove auto generated files, debug code and similar stuff)
+  * Rebase your changes onto the latest develop and check if everything is still working as expected
 * Create a pull request for the feature branch
-  * Verify the PR contains the changes you intended to push and only those
+  * Verify the PR contains the changes you intended to push and only those (remove auto generated files, debug code and similar stuff)
 * Add all required information, requested by the template
   * Add a description of important implementation steps, to allow the reviewer to understand the idea behind the changes
-  * Add a description of additional changes, to allow the reviewer to differentiate between the actual implementation of the issue and e.g. additional clean ups 
+  * Add a description of additional changes, to allow the reviewer to differentiate between the actual implementation of an issue and e.g. additional clean ups 
 * Assign a reviewer if it's known who should review a ticket, otherwise leave the field empty 
 * Verify all checks went green after creating the PR, otherwise please fix remaining problems
 
