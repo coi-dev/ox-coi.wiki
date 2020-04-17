@@ -60,20 +60,28 @@ To contribute perform the following steps:
 
 ## Branch names
 
+The general rule is that only GitHub related branches (so branches that have an issue on GitHub) should be in the root branch level of the project. Everything else should be located in a sub folder / sub area of the project. Exceptions are `develop` and `master`.
+
 Please use the following naming scheme for branches:
 
 * develop - Branch for continuous development (no direct pushes allowed)
-* master- Stable branch for releases (no direct pushes allowed)
+* master - Stable branch for releases (no direct pushes allowed)
 * ###_xxYyZz - Feature branches (### = issue number, xxYyZz = short camel case description of the issue)
   * For example: `256_addedLoginTests`
 * app-###_xxYyZz - Feature branches in the plugin repository, which are only created because of an issue in the app (if no issue for the plugin exist, ### = issue number in the app repository, xxYyZz = short camel case description of the issue)
   * For example: `app-256_addedLoginTests`
 * plugin-###_xxYyZz - Feature branches in the app repository, which are only created because on an issue in the plugin (if no issue for the app exists, ### = issue number in the plugin repository, xxYyZz = short camel case description of the issue)
   * For example: `plugin-256_addedLoginTests`
+* Special cases:
+  * release/xyz - Release branches - Example `release/beta-1337`
+  * hotfix/xyz - Hotfix branches (if not ticket exists) - Example `hotfix/appCrashesOnMondays`
+  * build/xyz - Build / tools related branches (if not ticket exists) - Example `build/fixCi`
+  * cleanup/xyz - Clean up / refactoring related branches (if not ticket exists) - Example `cleanup/fixNaming`
+  * documentation/xyz - Documentation related branches (if not ticket exists) - Example `documentation/updateHowToContribute`
 
 _Open Xchange employees please be aware of this special case:_
-* OT-###_xxYyZz - Feature branches with no issue in the GitHub repository, but only a JIRA issue number (### = issue number in JIRA)
-  * For example: `OT-256_addedLoginTests`
+* OT/###_xxYyZz - Feature branches with no issue in the GitHub repository, but only a JIRA issue number (### = issue number in JIRA)
+  * For example: `OT/256_addedLoginTests`
 
 ## Commit messages
 
