@@ -92,10 +92,10 @@ Please use one of the following prefixes / suffixes for commit messages:
 * Xx Yy Zz PROJECT/123 - For ticket implementation, if the ticket exists in a different GitHub repository / project (PROJECT = name of the other GitHub repository, 123 = GitHub ticket number)
   * For example: `Added login tests flutter-deltachat-core/256`
 * If no ticket exists (shouldn't be the case normally)
-  * CLEANUP - For smaller ad hoc adjustments - For example: `CLEANUP wrong naming`
-  * BUILD - For build related issues - For example: `BUILD fix ci`
-  * HOTFIX - For important bug fixes - For example: `HOTFIX crash on mondays`
-  * DOCU - For documentation fixes - For example: `DOCU fix typos`
+  * CLEANUP - For smaller ad hoc adjustments - For example: `CLEANUP Wrong naming`
+  * BUILD - For build related issues - For example: `BUILD Fix ci`
+  * HOTFIX - For important bug fixes - For example: `HOTFIX Crash on mondays`
+  * DOCU - For documentation fixes - For example: `DOCU Fix typos`
 
 If a commit handles multiple tickets please add a reference to all tickets.
 
