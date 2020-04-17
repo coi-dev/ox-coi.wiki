@@ -64,8 +64,8 @@ The general rule is that only GitHub related branches (so branches that have an 
 
 Please use the following naming scheme for branches:
 
-* develop - Branch for continuous development (no direct pushes allowed)
-* master - Stable branch for releases (no direct pushes allowed)
+* `develop` - Branch for continuous development (no direct pushes allowed)
+* `master` - Stable branch for releases (no direct pushes allowed)
 * ###_xxYyZz - Feature branches (### = issue number, xxYyZz = short camel case description of the issue)
   * For example: `256_addedLoginTests`
 * app-###_xxYyZz - Feature branches in the plugin repository, which are only created because of an issue in the app (if no issue for the plugin exist, ### = issue number in the app repository, xxYyZz = short camel case description of the issue)
