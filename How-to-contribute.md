@@ -80,28 +80,29 @@ Please use the following naming scheme for branches:
   * documentation/xyz - Documentation related branches (if not ticket exists) - For example: `documentation/updateHowToContribute`
 
 _Open Xchange employees please be aware of this special case:_
-* OT/###_xxYyZz - Feature branches with no issue in the GitHub repository, but only a JIRA issue number (### = issue number in JIRA)
+* OT/###_xxYyZz - Feature branches with no issue in the GitHub repository, but only a Jira issue number (### = issue number in Jira)
   * For example: `OT/256_addedLoginTests`
 
 ## Commit messages
 
-Please use one of the following prefixes for commit messages:
+Please use one of the following prefixes / suffixes for commit messages:
 
 * Xx Yy Zz #123 - For ticket implementation (123 = GitHub ticket number)
   * For example: `Added login tests #256`
 * Xx Yy Zz PROJECT/123 - For ticket implementation, if the ticket exists in a different GitHub repository / project (PROJECT = name of the other GitHub repository, 123 = GitHub ticket number)
   * For example: `Added login tests flutter-deltachat-core/256`
 * If no ticket exists (shouldn't be the case normally)
-  * CLEANUP - For smaller ad hoc adjustments
-  * BUILD - For build related issues
-  * HOTFIX - For important bug fixes
-  * DOCU - For documentation fixes
+  * CLEANUP - For smaller ad hoc adjustments - For example: `CLEANUP wrong naming`
+  * BUILD - For build related issues - For example: `BUILD fix ci`
+  * HOTFIX - For important bug fixes - For example: `HOTFIX crash on mondays`
+  * DOCU - For documentation fixes - For example: `DOCU fix typos`
 
 If a commit handles multiple tickets please add a reference to all tickets.
 
 _Open Xchange employees please be aware of this special case:_
-* OT-### Xx Yy Zz - Commits with no issue in the GitHub repository, but only a JIRA issue number (### = issue number in JIRA)
-  * For example: `OT-256 Added login tests`
+* OT-### Xx Yy Zz - Every commit related to a Jira issue must reference the Jira issue (### = issue number in Jira)
+  * For example (if only a Jira issue exists): `OT-256 Added login tests` 
+  * For example (if Jira and GitHub issues are given): `OT-256 Added login tests #1337`
 
 ## Examples
 
