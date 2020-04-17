@@ -73,11 +73,11 @@ Please use the following naming scheme for branches:
 * plugin-###_xxYyZz - Feature branches in the app repository, which are only created because on an issue in the plugin (if no issue for the app exists, ### = issue number in the plugin repository, xxYyZz = short camel case description of the issue)
   * For example: `plugin-256_addedLoginTests`
 * Special cases:
-  * release/xyz - Release branches - Example `release/beta-1337`
-  * hotfix/xyz - Hotfix branches (if not ticket exists) - Example `hotfix/appCrashesOnMondays`
-  * build/xyz - Build / tools related branches (if not ticket exists) - Example `build/fixCi`
-  * cleanup/xyz - Clean up / refactoring related branches (if not ticket exists) - Example `cleanup/fixNaming`
-  * documentation/xyz - Documentation related branches (if not ticket exists) - Example `documentation/updateHowToContribute`
+  * release/xyz - Release branches - For example: `release/beta-1337`
+  * hotfix/xyz - Hotfix branches (if not ticket exists) - For example: `hotfix/appCrashesOnMondays`
+  * build/xyz - Build / tools related branches (if not ticket exists) - For example: `build/fixCi`
+  * cleanup/xyz - Clean up / refactoring related branches (if not ticket exists) - For example: `cleanup/fixNaming`
+  * documentation/xyz - Documentation related branches (if not ticket exists) - For example: `documentation/updateHowToContribute`
 
 _Open Xchange employees please be aware of this special case:_
 * OT/###_xxYyZz - Feature branches with no issue in the GitHub repository, but only a JIRA issue number (### = issue number in JIRA)
