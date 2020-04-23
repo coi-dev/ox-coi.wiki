@@ -32,14 +32,15 @@ Pull requests are the way to go to contribute to this project. PRs should always
 
 To contribute perform the following steps:
 
-* Fork the repository (skip this step if you are an employee of Open-Xchange)
-* Clone the repository
+* Fork the repository on GitHub if required
+* Clone the repository if required
 * Implement your changes on a feature branch
   * A PR should not exceed the scope given by the issue
   * Rebase your changes onto the latest develop and check if everything is still working as expected
 * Create a pull request for the feature branch
   * Verify the PR contains the changes you intended to push and only those (remove auto generated files, debug code and similar stuff)
 * Add all required information, requested by the template
+  * Add the corresponding GitHub issue (if given) and prefix `Fixes` (e.g. `Fixes #1337`), so GitHub automatically handles the ticket for us, if the PR is merged
   * Add a description of important implementation steps, to allow the reviewer to understand the idea behind the changes
   * Add a description of additional changes, to allow the reviewer to differentiate between the actual implementation of an issue and e.g. additional clean ups 
 * Assign a reviewer if it's known who should review a ticket, otherwise leave the field empty 
