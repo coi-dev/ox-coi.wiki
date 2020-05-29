@@ -86,6 +86,8 @@ git clone https://github.com/open-xchange/ox-coi.git
 git clone https://github.com/open-xchange/flutter-deltachat-core.git
 ```
 
+The ox-coi repository contains a submodule (`utils`), which isn't required for the local development. It's okay if it fails updating, as the given submodule URL isn't available for the public. The submodule is used for CI tasks only.
+
 ## Flutter Only
 
 If you are not going to work on DeltaChat Core or any other Rust code, then you can let Git submodules and [setup.developmentWithoutCore.sh](https://github.com/open-xchange/ox-coi/blob/develop/tools/setup.developmentWithoutCore.sh) take care of downloading the necessary code and binaries:
