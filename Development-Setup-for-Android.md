@@ -162,13 +162,28 @@ If you miss any notification pop-ups, they can be found again in the _Event Log_
 For now, one more manual one-time adjustment is necessary: Select 
 _Run_ &rarr; _Edit Configurations…_ and in the configuration for `main.dart` find the setting _Build flavor_ and enter the value `development`.
 
+# Run preparations
+
+To execute the now ready code the following additional steps are required.
+
+## Customer setup
+
+Execute [$GIT/ox-coi/tools/setup.loadCustomer.sh](https://github.com/open-xchange/ox-coi/blob/develop/tools/setup.loadCustomer.sh) with a repository containing all relevant information. The repository must have the following folder and file structure.
+
+- Android Firebase configuration: `android/app/google-services.json`
+- iOS Firebase configuration: `ios/OX Coi/Firebase/GoogleService-Info-Development.plist`
+- iOS Firebase configuration: `ios/OX Coi/Firebase/GoogleService-Info-Production.plist`
+- Customer information file: `README.md`
+
+More information in regards to Firebase can be found [here](https://firebase.google.com/docs/cloud-messaging).
+
 # Running
 
 Before launching the app, several checks are useful to avoid most frequent errors:
 
-* Check that the Rust build finished without errors.
+* Check that the Rust build finished without errors (is required)
 * Ensure that the virtual Android device is running or a physical device is connected
-* Select the Android device in the _Flutter Device Selection_ drop-down in the toolbar.
+* Select the Android device in the _Flutter Device Selection_ drop-down in the toolbar
 
 Finally, you can launch the app by selecting either the green _Run_ or the _Debug_ button in the toolbar.
 
