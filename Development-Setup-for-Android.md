@@ -188,3 +188,8 @@ Before launching the app, several checks are useful to avoid most frequent error
 Finally, you can launch the app by selecting either the green _Run_ or the _Debug_ button in the toolbar.
 
 On repeated runs, the `build-dcc.sh` step is only necessary whenever any local Rust code was modified. The Flutter parts are built automatically before the updated app is launched.
+
+# Logging
+
+The app logs automatically to the console, but it also creates log files. Those are accessible via the `Files app` on iOS (they are in the OX COI specific user visible folder) and on Android they are located in `Android/data/com.openxchange.oxcoi/files/logs` (could differ on different devices).
+To map the logged iOS device name to a real device, please compare with https://gist.github.com/adamawolf/3048717.
