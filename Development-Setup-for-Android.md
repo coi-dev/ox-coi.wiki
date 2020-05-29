@@ -88,12 +88,36 @@ git clone https://github.com/open-xchange/flutter-deltachat-core.git
 
 ## Flutter Only
 
-If you are not going to work on DeltaChat Core or any other Rust code, then you can let Git submodules and Rust's package manager Cargo take care of downloading the necessary Rust code:
+If you are not going to work on DeltaChat Core or any other Rust code, then you can let Git submodules and [setup.developmentWithoutCore.sh](https://github.com/open-xchange/ox-coi/blob/develop/tools/setup.developmentWithoutCore.sh) take care of downloading the necessary code and binaries:
 
 ```shell
 cd $GIT/flutter-deltachat-core
 git submodule update --init --recursive
+cd $GIT/ox-coi/tools
 ```
+
+Setup for Android only:
+```
+ ./setup.developmentWithoutCore.sh android latest
+```
+
+Setup for iOS only:
+```
+ ./setup.developmentWithoutCore.sh ios latest
+```
+
+Setup for both:
+```
+ ./setup.developmentWithoutCore.sh all latest
+```
+
+The second parameter defines which binaries should be downloaded. Available ones are listed [here](https://github.com/open-xchange/flutter-deltachat-core/releases). Every tag since **0.500.1** contains the necessary binaries and can be used.
+
+Setup for both with tag:
+```
+ ./setup.developmentWithoutCore.sh all 0.600.2
+```
+
 
 ## Rust and Flutter
 
