@@ -69,10 +69,10 @@ Please use the following naming scheme for branches:
 * `master` - Stable branch for releases (no direct pushes allowed)
 * ###_xxYyZz - Feature branches (### = issue number, xxYyZz = short camel case description of the issue)
   * For example: `256_addedLoginTests`
-* app-###_xxYyZz - Feature branches in the plugin repository, which are only created because of an issue in the app (if no issue for the plugin exist, ### = issue number in the app repository, xxYyZz = short camel case description of the issue)
-  * For example: `app-256_addedLoginTests`
-* plugin-###_xxYyZz - Feature branches in the app repository, which are only created because on an issue in the plugin (if no issue for the app exists, ### = issue number in the plugin repository, xxYyZz = short camel case description of the issue)
-  * For example: `plugin-256_addedLoginTests`
+* app/###_xxYyZz - Feature branches in the plugin repository, which are only created because of an issue in the app (if no issue for the plugin exist, ### = issue number in the app repository, xxYyZz = short camel case description of the issue)
+  * For example: `app/256_addedLoginTests`
+* plugin/###_xxYyZz - Feature branches in the app repository, which are only created because on an issue in the plugin (if no issue for the app exists, ### = issue number in the plugin repository, xxYyZz = short camel case description of the issue)
+  * For example: `plugin/256_addedLoginTests`
 * Special cases:
   * release/xyz - Release branches - For example: `release/beta-1337`
   * hotfix/xyz - Hotfix branches (if not ticket exists) - For example: `hotfix/appCrashesOnMondays`
