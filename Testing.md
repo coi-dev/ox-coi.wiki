@@ -26,7 +26,7 @@ The Android Debug Bridge ([adb](https://wiki.ubuntuusers.de/adb/)) is only requi
 * **Execute a single test**  
 ```/test.runSingleIntegrationTest.sh (android, ios) (Emulator / device id) (App id / bundle identifier)   (test_file.dart) (Server_to_reach)```
 * **Execute the full test suite**     
-```/test.runIntegrationTests.sh (android, ios) (Emulator / device id) (App id / bundle identifier) (Server_to_reach)```
+```/test.runIntegrationTests.sh (android, ios) (Emulator / device id) (App id / bundle identifier) ("Server_to_reach")```
 
 ```
 1. parameter:     Target [android, ios] specifies the Platform for the test.
