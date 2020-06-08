@@ -24,16 +24,18 @@ The Android Debug Bridge ([adb](https://wiki.ubuntuusers.de/adb/)) is only requi
 ## Execute the tests
 * Open a terminal and navigate to the  [ox-coi/tools](https://github.com/open-xchange/ox-coi/tree/develop/tools) folder in the project 
 * **Execute a single test**  
-```/test.runSingleIntegrationTest.sh (android, ios) (Emulator / device id) (App id / bundle identifier)   (test_file.dart)```
+```/test.runSingleIntegrationTest.sh (android, ios) (Emulator / device id) (App id / bundle identifier)   (test_file.dart) (Server_to_reach)```
 * **Execute the full test suite**     
-```/test.runIntegrationTests.sh (android, ios) (Emulator / device id) (App id / bundle identifier)```
+```/test.runIntegrationTests.sh (android, ios) (Emulator / device id) (App id / bundle identifier) (Server_to_reach)```
 
 ```
 1. parameter:     Target [android, ios] specifies the Platform for the test.
 2. parameter:     Emulator / device id [One of the devices listed when executing 'flutter devices'.   
                   Use one of the entries from the second column.]
 3. parameter:     App id / bundle identifier
-4. parameter:     Test which should get executed [All files in the test_driver folder are usable] 
+4. parameter:     Test which should get executed [All files in the test_driver folder are usable]
+5. parameter:     Server where to connect [Debug (mobile-qa) other  Demo / Beta Environment]
+
 ```
 ## Examples
  
