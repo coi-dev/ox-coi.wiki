@@ -33,8 +33,8 @@ The Android Debug Bridge ([adb](https://wiki.ubuntuusers.de/adb/)) is only requi
 2. parameter:     Emulator / device id [One of the devices listed when executing 'flutter devices'.   
                   Use one of the entries from the second column.]
 3. parameter:     App id / bundle identifier
-4. parameter:     Test which should get executed [All files in the test_driver folder are usable]
-5. parameter:     Server where to connect [Debug (mobile-qa) other  Demo / Beta Environment]
+4. parameter:     Server where to connect [Debug (mobile-qa) other  Demo / Beta Environment]
+5. parameter:     Test which should get executed [All files in the test_driver folder are usable]
 
 ```
 ## Examples
