@@ -8,8 +8,8 @@ The creation of the POT is automated via shell scripts.
 
 #### tools/i18n.generatePot.sh
 
-Used to create / update the apps POT source file: **translations/oxcoi.pot**. As this script is executed locally an installation of [gettext](https://www.gnu.org/software/gettext/) is required to run this script.  
-The created POT file then must be transferred to the translators.
+Used to create / update the apps POT source file: **translations/oxcoi.pot**.
+As this script is executed locally an installation of [gettext](https://www.gnu.org/software/gettext/) is required to run this script. The created POT file then must be transferred to the translators.
 
 ## Platform specific steps
 
