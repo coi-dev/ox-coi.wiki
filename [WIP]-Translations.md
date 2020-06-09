@@ -1,20 +1,15 @@
 # General information
 
-Translations for this project are created via [gettext](https://www.gnu.org/software/gettext/). This means the app creates input POT files (Portable Object Template) for the translator (with the translatable source strings) and uses then the PO files created by the translators with the localized strings.
-
+Translations for this project are created via [gettext](https://www.gnu.org/software/gettext/). This means the app creates input POT files (Portable Object Template) for the translators and uses then the PO files created by the translators with the localized strings.
 
 # POT creation
 
 The creation of the POT is automated via shell scripts.
 
-#### tools/i18n.createPot.sh
+#### tools/i18n.generatePot.sh
 
 Used to create / update the apps POT source file: **translations/oxcoi.pot**. As this script is executed locally an installation of [gettext](https://www.gnu.org/software/gettext/) is required to run this script.  
 The created POT file then must be transferred to the translators.
-
-_TODO: create the mentioned script with the following code_
-
-`xgettext -c --no-location --keyword=_translationKey:1,2 --keyword=_translationKey:1 --sort-output -o oxcoi.pot ../lib/src/l10n/l.dart`
 
 ## Platform specific steps
 
