@@ -23,7 +23,7 @@ The Android Debug Bridge ([adb](https://wiki.ubuntuusers.de/adb/)) is only requi
 
 ## Required credentials
 
-Even more important before the tests are performed is the access data for the servers to be reached and the login information. This information is contained in the credential.json, which for security reasons had to be added locally in the project in the folder [test_driver/setup](https://github.com/open-xchange/ox-coi/tree/develop/test_driver/setup/).
+Even more important before the tests are performed is the access data for the servers to be reached (e.g. debug (mobile-qa)) and the login information. This information is contained in the credential.json, which for security reasons had to be added locally in the project in the folder [test_driver/setup](https://github.com/open-xchange/ox-coi/tree/develop/test_driver/setup/).
 
 
 ## Execute the tests
