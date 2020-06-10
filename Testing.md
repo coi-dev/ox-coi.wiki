@@ -21,12 +21,17 @@ To prepare the operating systems to build and start the app, please [see here](h
 
 The Android Debug Bridge ([adb](https://wiki.ubuntuusers.de/adb/)) is only required if you want to run test for the Android Platform and the [applesimutils](https://github.com/wix/AppleSimulatorUtils) are required for the iOS platform. Both will be used to grant permission on the Android emulator, or on the iOS simulator respectively, before flutter_drive starts the tests. Adb is included in Android SDK Platform-Tools (installed during Android Studio Setup), so it can be reused if already installed and up to date. Contrary to adb, [applesimutils](https://github.com/wix/AppleSimulatorUtils) has to be installed separately for iOS devices.
 
+## Required credentials
+
+Even more important before the tests are performed is the access data for the servers to be reached and the login information. This information is contained in the credential.json, which for security reasons had to be added locally in the project in the folder [test_driver/setup](https://github.com/open-xchange/ox-coi/tree/develop/test_driver/setup/).
+
+
 ## Execute the tests
 * Open a terminal and navigate to the  [ox-coi/tools](https://github.com/open-xchange/ox-coi/tree/develop/tools) folder in the project 
 * **Execute a single test**  
-```/test.runSingleIntegrationTest.sh (android, ios) (Emulator / device id) (App id / bundle identifier)   (test_file.dart) (Server_to_reach)```
+```/test.runSingleIntegrationTest.sh (android, ios) (Emulator / device id) (App id / bundle identifier)   (test_file.dart) (id [coi_debug_beta, coi_debug_mobile_qa])```
 * **Execute the full test suite**     
-```/test.runIntegrationTests.sh (android, ios) (Emulator / device id) (App id / bundle identifier) ("Server_to_reach")```
+```/test.runIntegrationTests.sh (android, ios) (Emulator / device id) (App id / bundle identifier) (id [coi_debug_beta, coi_debug_mobile_qa])```
 * **The server to reach have to be given as string**
 
 ```
@@ -34,7 +39,7 @@ The Android Debug Bridge ([adb](https://wiki.ubuntuusers.de/adb/)) is only requi
 2. parameter:     Emulator / device id [One of the devices listed when executing 'flutter devices'.   
                   Use one of the entries from the second column.]
 3. parameter:     App id / bundle identifier
-4. parameter:     Server to reach [Debug (mobile-qa) other  Demo / Beta Environment]
+4. parameter:     Provider id [coi_debug_beta, coi_debug_mobile_qa]
 5. parameter:     Test which should get executed [All files in the test_driver folder are usable]
 
 ```
@@ -42,14 +47,14 @@ The Android Debug Bridge ([adb](https://wiki.ubuntuusers.de/adb/)) is only requi
  
 * **Run the login test (login_test.dart)**  
 ```
-/test.runSingleIntegrationTest.sh android emulator-5554 com.openxchange.oxcoi.dev login_test.dart 
+/test.runSingleIntegrationTest.sh android emulator-5554 com.openxchange.oxcoi.dev login_test.dart coi_debug_beta
  ``` 
 
 * **Run all test (executes every .dart file in the [test_driver](https://github.com/open-xchange/ox-coi/tree/develop/test_driver) folder)**      
 ``` 
-/test.runIntegrationTests.sh android emulator-5554 com.openxchange.oxcoi.dev
+/test.runIntegrationTests.sh android emulator-5554 com.openxchange.oxcoi.dev coi_debug_beta
 ```
-This will run all integration tests one by one. A log file will be available in /test_driver/logs.
+This will run all integration tests for the coi_debug_beta server one by one. A log file will be available in /test_driver/logs.
  
 # How to write integration tests?
 
